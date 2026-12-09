@@ -1,0 +1,90 @@
+src/main/java/com/example/furikomi/service/SettingService.java
+  s_8f4dd9e8befffd::t_b7a0eeee5b477c 1-32
+src/main/webapp/WEB-INF/faces-config.xml
+  s_8f4dd9e8befffd::t_c5d53862c3e736 1-16
+src/main/webapp/error/error.xhtml
+  s_8f4dd9e8befffd::t_381b75ea7f257f 1-8
+src/main/java/com/example/furikomi/service/Page.java
+  s_8f4dd9e8befffd::t_743e76e4bfe7bb 1-20
+src/main/java/com/example/furikomi/web/security/IdentityStoreConfig.java
+  s_8f4dd9e8befffd::t_967d525e6dbbab 1-22
+src/main/webapp/resources/css/app.css
+  s_8f4dd9e8befffd::t_8ff166389c3c57 1-118
+src/main/java/com/example/furikomi/service/BankNames.java
+  s_8f4dd9e8befffd::t_a350017198fb49 1-30
+src/main/webapp/login.xhtml
+  s_8f4dd9e8befffd::t_87996f4ce74865 1-35
+src/main/java/com/example/furikomi/service/UserService.java
+  s_8f4dd9e8befffd::t_e1fb26140d4391 1-42
+src/main/java/com/example/furikomi/repository/JpaRepository.java
+  s_8f4dd9e8befffd::t_0e74c04ad44f13 1-33
+src/main/webapp/error/forbidden.xhtml
+  s_8f4dd9e8befffd::t_381b75ea7f257f 1-8
+src/main/java/com/example/furikomi/web/CurrentUser.java
+  s_8f4dd9e8befffd::t_a166980a326082 1-73
+src/main/java/com/example/furikomi/web/AccountDetailBean.java
+  s_8f4dd9e8befffd::t_ac81c0e4d43864 1-59
+src/main/java/com/example/furikomi/service/BankQueryService.java
+  s_8f4dd9e8befffd::t_31a4acaf610615 1-44
+src/main/java/com/example/furikomi/web/LoginBean.java
+  s_8f4dd9e8befffd::t_17d684d9844a85 1-80
+src/main/webapp/account/detail.xhtml
+  s_8f4dd9e8befffd::t_71c0554bd38317 17-22,26-27
+  s_8f4dd9e8befffd::t_66163068356e7b 5,10-12
+  s_8f4dd9e8befffd::t_f19206cb887434 1-4,6-9,13-16,23-25,28-67
+src/main/java/com/example/furikomi/web/DatabaseMigrationListener.java
+  s_8f4dd9e8befffd::t_f77235c4f2dbbd 1-53
+src/main/webapp/WEB-INF/templates/layout.xhtml
+  s_8f4dd9e8befffd::t_66163068356e7b 6
+  s_8f4dd9e8befffd::t_c6bf71f4e0f172 1-5,7-43
+src/main/java/com/example/furikomi/repository/TransactionHistoryRepository.java
+  s_8f4dd9e8befffd::t_e9ea2094d6cf5c 1-53
+src/main/java/com/example/furikomi/web/CustomerSearchBean.java
+  s_8f4dd9e8befffd::t_772c41aaf5d16f 1-70
+src/main/webapp/WEB-INF/web.xml
+  s_8f4dd9e8befffd::t_84a7718ccedc83 1-131
+src/main/java/com/example/furikomi/web/FacesSupport.java
+  s_8f4dd9e8befffd::t_3fd43ff775e9f2 1-85
+src/main/webapp/index.xhtml
+  s_8f4dd9e8befffd::t_951f4de335a0a1 1-17
+src/main/java/com/example/furikomi/repository/MasterRepository.java
+  s_8f4dd9e8befffd::t_88ecfa05c7cd99 1-57
+src/main/java/com/example/furikomi/repository/AccountRepository.java
+  s_8f4dd9e8befffd::t_f7778821e145b6 1-50
+src/main/java/com/example/furikomi/repository/BankRepository.java
+  s_8f4dd9e8befffd::t_2dc98b8d028a27 1-56
+src/main/webapp/customer/search.xhtml
+  s_8f4dd9e8befffd::t_2c18293b664500 1-46
+src/main/java/com/example/furikomi/web/JstDateTimeConverter.java
+  s_8f4dd9e8befffd::t_79d30c3ae2c1d8 1-30
+src/main/webapp/error/notfound.xhtml
+  s_8f4dd9e8befffd::t_381b75ea7f257f 1-8
+src/main/java/com/example/furikomi/repository/CustomerRepository.java
+  s_8f4dd9e8befffd::t_0f2642db2d4739 1-59
+src/main/java/com/example/furikomi/service/CustomerQueryService.java
+  s_8f4dd9e8befffd::t_09406ce52dafc5 1-78
+src/main/webapp/error/expired.xhtml
+  s_8f4dd9e8befffd::t_381b75ea7f257f 1-8
+src/test/java/com/example/furikomi/web/security/AppAuthenticationMechanismTest.java
+  s_8f4dd9e8befffd::t_6483f43909b739 1-32
+src/main/java/com/example/furikomi/web/security/AppAuthenticationMechanism.java
+  s_8f4dd9e8befffd::t_0f4ba72b3868ae 60-62
+  s_8f4dd9e8befffd::t_b4f0a67c20a175 107
+  s_8f4dd9e8befffd::t_7d33360bd0d271 1-59,63-106,108-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f93e030a12e4a416311f3f01d0a24b85b38690c7",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
