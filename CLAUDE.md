@@ -4,15 +4,16 @@
 実在の銀行・顧客・口座とは無関係で、データはすべて架空。
 
 ## 最初に読むもの
-- 仕様: `docs/SPEC.md`（迷ったらこれが正。仕様にないことは勝手に決めず、`docs/DECISIONS.md` に判断を書き残す）
-- 実装計画: `docs/IMPLEMENTATION_PLAN.md`（フェーズ順に進める。今どのフェーズかを確認してから着手）
+- 仕様: `SPEC.md`（迷ったらこれが正。仕様にないことは勝手に決めず、`DECISIONS.md` に判断を書き残す）
+- 実装計画: `IMPLEMENTATION_PLAN.md`（フェーズ順に進める。今どのフェーズかを確認してから着手）
+- 判断記録: `DECISIONS.md`（過去の判断。同じ論点を蒸し返さない）
 
 ## 技術スタック（固定。変更する場合は人に確認）
 - Jakarta EE 10（Platform）/ Java 17 / Maven（Maven Wrapper 同梱）
 - AP サーバ: WildFly（Jakarta EE 10 対応の安定版）。Docker で起動
 - 画面: Jakarta Faces（Facelets）。JavaScript フレームワークは使わない
 - ロジック: CDI + `@Stateless` EJB（トランザクション境界は service 層）
-- 永続化: Jakarta Persistence（JPA）。DB は PostgreSQL（Docker Compose）
+- 永続化: Jakarta Persistence（JPA）。DB は PostgreSQL（Docker Compose）。DDL は Flyway で起動時に適用
 - API: Jakarta REST + JSON-B / バッチ: Jakarta Batch / 認証: Jakarta Security（フォーム認証）
 - テスト: JUnit 5, Mockito, AssertJ, REST Assured, Testcontainers, JaCoCo
 - ベンダー固有 API（`org.jboss.*` 等）は使わない。どうしても必要な設定は `src/main/webapp/WEB-INF/` 配下の設定ファイル1か所に集約する
@@ -54,7 +55,7 @@ com.example.furikomi
 - DDL の変更は `src/main/resources/db/migration/V{連番}__{内容}.sql` を追加する（既存ファイルは書き換えない）
 - 1 つの作業が終わったら `./mvnw -q verify` が通ることを確認してから完了報告する
 - 完了報告には「変更したファイル」「追加したテスト」「確認したこと」「未確認・懸念点」を書く
-- 仕様の解釈に迷った点、仕様書にない判断をした点は `docs/DECISIONS.md` に日付付きで追記する
+- 仕様の解釈に迷った点、仕様書にない判断をした点は `DECISIONS.md` に日付付きで追記する
 
 ## やらないこと
 - `git push`、ブランチ削除、`docker system prune` などの破壊的操作は人に確認してから

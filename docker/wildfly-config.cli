@@ -1,0 +1,10 @@
+# WildFly のサーバ設定（Dockerfile のビルド時に適用する）
+embed-server --std-out=echo --server-config=standalone.xml
+
+# Jakarta Security（アプリが定義する HttpAuthenticationMechanism / IdentityStore）を使う
+/subsystem=undertow/application-security-domain=other:write-attribute(name=integrated-jaspi,value=false)
+
+# web.xml の <data-source> で ${env.DB_HOST:localhost} 形式の置換を有効にする
+/subsystem=ee:write-attribute(name=spec-descriptor-property-replacement,value=true)
+
+stop-embedded-server

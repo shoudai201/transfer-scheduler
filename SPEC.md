@@ -1,6 +1,6 @@
 # 振込予約管理システム（furikomi-sample）仕様書
 
-版: 1.1（2026-12-09）
+版: 1.2（2026-12-09）
 対象: Claude Code による実装・改修の試行用サンプルアプリ
 
 ---
@@ -73,6 +73,7 @@
 | バッチ | Jakarta Batch | F06 |
 | 認証 | Jakarta Security（フォーム認証、DB IdentityStore） | 外部 API は Basic 認証 |
 | DB | PostgreSQL（Docker Compose） | 初期データは SQL スクリプトで投入（12章） |
+| DB マイグレーション | Flyway | war に同梱し、アプリ起動時に `db/migration` の SQL を適用する |
 | ビルド | Maven（Maven Wrapper 同梱） | |
 | テスト | JUnit 5, Mockito, AssertJ, REST Assured, Testcontainers（結合）, JaCoCo | 初期状態でカバレッジ 50% 程度に留め、テスト追加を課題化する（14章） |
 | CI | GitHub Actions（または社内 GitLab CI） | ビルドとテストを自動実行し、`./mvnw verify` が通ることを完了条件にする（15章） |
@@ -430,8 +431,8 @@ erDiagram
 ### テストの種類
 - 単体テスト（JUnit 5 + Mockito）: `FeeCalculator`、`BusinessCalendarService`、状態遷移、入力チェック、CSV 生成
 - 結合テスト（Testcontainers + PostgreSQL）: repository、service のトランザクション、バッチ
-- API テスト（REST Assured）: 8章の全エンドポイント
-- 画面は手動確認（手順を `docs/MANUAL_TEST.md` に書く）
+- API テスト（REST Assured）: 8章の全エンドポイント。Testcontainers で war 入りの WildFly と PostgreSQL を起動して実行する
+- 画面は手動確認（手順を `MANUAL_TEST.md` に書く）
 
 ### 受入基準（最低限）
 - [ ] 5.1 の手数料表の全区分と境界値（29,999 / 30,000 円）でテストが通る
@@ -497,5 +498,5 @@ erDiagram
 
 ### 15.6 制約
 
-- CI からも外部 SaaS・外部 API には接続しない。例外として、依存ライブラリの取得（Maven Central）とコンテナイメージの取得（PostgreSQL）は許可する
+- CI からも外部 SaaS・外部 API には接続しない。例外として、依存ライブラリの取得（Maven Central）とコンテナイメージの取得（PostgreSQL、API テスト用の WildFly）は許可する
 - 開発用パスワード等の秘密情報はワークフロー定義に直接書かず、テストでは `.env.sample` の値またはテストコード内の架空値を使う
