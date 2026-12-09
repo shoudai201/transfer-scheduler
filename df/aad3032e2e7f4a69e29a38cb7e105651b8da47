@@ -1,0 +1,275 @@
+src/main/java/com/example/transfer/web/TransferDetailBean.java
+  s_8f4dd9e8befffd::t_33db35d796aefa 55
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-54,56-69
+src/test/java/com/example/transfer/service/FeeCalculatorTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-80
+src/main/java/com/example/transfer/repository/MasterRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-57
+IMPLEMENTATION_PLAN.md
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1,27
+src/main/java/com/example/transfer/domain/TransactionDirection.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-17
+src/main/java/com/example/transfer/service/RequiresNewTransactionRunner.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-20
+src/main/java/com/example/transfer/batch/TransferExecutionWriter.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-41
+src/main/java/com/example/transfer/common/Masking.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-32
+src/main/webapp/approval/list.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 18
+CLAUDE.md
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1,26,31
+src/main/java/com/example/transfer/web/AuditListBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-111
+src/main/java/com/example/transfer/repository/AccountRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-50
+src/main/webapp/index.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 8
+src/main/java/com/example/transfer/domain/BatchRunHistory.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-105
+src/main/java/com/example/transfer/batch/NightlyBatchScheduler.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-23
+src/main/java/com/example/transfer/repository/BatchRunHistoryRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-34
+docker-compose.yml
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 6-8,28-30
+src/main/java/com/example/transfer/domain/Account.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-129
+src/main/java/com/example/transfer/service/TransferWorkflowService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-145
+src/test/java/com/example/transfer/it/ApiIT.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-153
+src/test/java/com/example/transfer/domain/TransferReservationTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-85
+src/main/java/com/example/transfer/api/BankResource.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-44
+src/main/java/com/example/transfer/domain/Customer.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-76
+pom.xml
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 8,11,144
+src/main/java/com/example/transfer/web/DatabaseMigrationListener.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-53
+src/main/java/com/example/transfer/service/UserService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-42
+src/main/java/com/example/transfer/api/TransferResource.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-108
+src/main/java/com/example/transfer/batch/JobSupport.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-25
+src/main/java/com/example/transfer/repository/AuditLogRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-82
+src/main/java/com/example/transfer/service/TransferExecutionService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-192
+src/test/java/com/example/transfer/service/TransferRegistrationServiceTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-186
+src/main/java/com/example/transfer/service/FeeCalculator.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-58
+src/main/java/com/example/transfer/common/MessageId.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-68
+src/main/java/com/example/transfer/web/FacesSupport.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-85
+src/test/java/com/example/transfer/testsupport/SeTransactionRunner.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-21
+src/main/java/com/example/transfer/domain/FeeMaster.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-79
+src/main/java/com/example/transfer/web/BatchAdminBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-63
+src/main/java/com/example/transfer/domain/FeeCategory.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-18
+src/main/java/com/example/transfer/api/RestApplication.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-9
+src/main/java/com/example/transfer/common/ClockProducer.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-18
+src/main/java/com/example/transfer/domain/AccountType.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-17
+src/main/java/com/example/transfer/domain/TransferReservation.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-252
+src/main/webapp/WEB-INF/web.xml
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 11,13-15
+src/main/java/com/example/transfer/domain/AppSetting.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-37
+src/main/java/com/example/transfer/batch/BusinessDayCheckBatchlet.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-32
+src/main/java/com/example/transfer/web/CurrentUser.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-73
+src/main/java/com/example/transfer/common/BusinessException.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-51
+src/main/java/com/example/transfer/web/CsvExportBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-98
+src/test/java/com/example/transfer/service/TransferWorkflowServiceTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-146
+MANUAL_TEST.md
+  s_8f4dd9e8befffd::t_33db35d796aefa 25
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1,14,28
+src/main/java/com/example/transfer/web/security/IdentityStoreConfig.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-22
+src/main/java/com/example/transfer/repository/TransferReservationRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-142
+README.md
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1,21,29,33
+src/test/java/com/example/transfer/service/TransferExecutionIT.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-242
+src/main/webapp/WEB-INF/templates/layout.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 28
+src/main/java/com/example/transfer/service/SettingService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-32
+src/main/java/com/example/transfer/repository/JpaRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-33
+src/test/java/com/example/transfer/common/BusinessCalendarServiceTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-55
+SPEC.md
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1,88,299,488
+  s_8f4dd9e8befffd::t_33db35d796aefa 212-216
+src/main/java/com/example/transfer/batch/TransferJobListener.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-46
+src/main/java/com/example/transfer/service/AuditQueryService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-48
+src/test/java/com/example/transfer/web/security/AppAuthenticationMechanismTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-32
+src/main/java/com/example/transfer/web/LoginBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-80
+src/main/java/com/example/transfer/web/CustomerSearchBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-70
+src/test/java/com/example/transfer/common/MaskingTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-21
+src/main/java/com/example/transfer/domain/BusinessCalendarDay.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-45
+.github/workflows/ci.yml
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 28-29,72
+src/main/java/com/example/transfer/batch/BatchCounters.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-76
+src/main/java/com/example/transfer/common/BusinessCalendarService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-77
+src/main/java/com/example/transfer/domain/TransferStatus.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-66
+src/main/java/com/example/transfer/domain/Bank.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-51
+src/main/java/com/example/transfer/repository/BankRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-56
+src/main/java/com/example/transfer/common/Messages.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-34
+src/main/java/com/example/transfer/repository/TransactionHistoryRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-53
+src/main/java/com/example/transfer/service/BatchService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-77
+src/main/java/com/example/transfer/service/TransferSearchCriteria.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-28
+src/main/java/com/example/transfer/web/ApprovalBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-75
+src/main/java/com/example/transfer/web/TransferWizard.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-154,156-169,171-178,180-201,203-331
+  s_8f4dd9e8befffd::t_33db35d796aefa 155,170,179,202
+src/test/java/com/example/transfer/testsupport/TestData.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-64
+src/main/java/com/example/transfer/api/ApiExceptionMappers.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-80
+src/main/java/com/example/transfer/batch/ApprovedTransferReader.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-45
+src/main/java/com/example/transfer/web/JstDateTimeConverter.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-30
+src/main/java/com/example/transfer/api/ApiDtos.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-67
+src/main/java/com/example/transfer/common/SystemClock.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-52
+src/main/java/com/example/transfer/service/TransferInput.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-14
+src/main/java/com/example/transfer/domain/TransactionHistory.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-95
+.env.sample
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 2-4
+src/test/java/com/example/transfer/service/TransactionCsvFormatterTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-60
+src/test/resources/META-INF/persistence.xml
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 7-19
+src/main/webapp/reservation/detail.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 1-57
+src/main/java/com/example/transfer/common/Operator.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-25
+src/main/java/com/example/transfer/web/AccountDetailBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-59
+src/main/java/com/example/transfer/domain/AccountStatus.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-17
+src/main/java/com/example/transfer/service/Page.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-20
+src/main/java/com/example/transfer/service/TransferInputValidator.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-144
+src/main/java/com/example/transfer/domain/Branch.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-88
+src/main/resources/META-INF/persistence.xml
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 7-20
+src/test/java/com/example/transfer/testsupport/PostgresTestSupport.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-91
+src/main/java/com/example/transfer/common/DatabaseMigrator.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-109
+src/main/webapp/reservation/complete.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 1-28
+src/main/java/com/example/transfer/service/CustomerQueryService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-78
+src/main/java/com/example/transfer/web/security/AppAuthenticationMechanism.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-136
+src/main/webapp/reservation/list.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 1-74
+DECISIONS.md
+  s_8f4dd9e8befffd::t_6e187ead40cba6 70
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 23
+  s_8f4dd9e8befffd::t_33db35d796aefa 69
+src/main/java/com/example/transfer/domain/AppUser.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-47
+src/main/java/com/example/transfer/service/BankNames.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-30
+src/main/java/com/example/transfer/service/TransactionRunner.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-11
+src/main/java/com/example/transfer/service/TransferQueryService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-164
+src/main/java/com/example/transfer/web/TransferListBean.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-114
+src/main/java/com/example/transfer/service/TransferView.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-67
+src/test/java/com/example/transfer/domain/TransferStatusTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-67
+src/test/java/com/example/transfer/repository/RepositoryIT.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-120
+src/main/java/com/example/transfer/repository/CustomerRepository.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-59
+src/main/java/com/example/transfer/common/Exceptions.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-37
+Dockerfile
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 2,14
+src/main/webapp/account/detail.xhtml
+  s_8f4dd9e8befffd::t_33db35d796aefa 25,36
+src/main/java/com/example/transfer/domain/FailureCode.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-20
+src/main/java/com/example/transfer/service/TransactionCsvService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-77
+src/test/java/com/example/transfer/service/TransferInputValidatorTest.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-133
+src/main/java/com/example/transfer/domain/AuditLog.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-71
+src/main/java/com/example/transfer/service/BankQueryService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-44
+src/main/java/com/example/transfer/common/AuditAction.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-35
+src/main/java/com/example/transfer/service/TransactionCsvFormatter.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-67
+src/main/java/com/example/transfer/batch/ExpirePendingBatchlet.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-27
+src/main/java/com/example/transfer/service/TransferRegistrationService.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-174
+src/main/java/com/example/transfer/common/AuditLogger.java
+  s_8f4dd9e8befffd::t_e66b3a7b8eb109 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dfaad3032e2e7f4a69e29a38cb7e105651b8da47",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
