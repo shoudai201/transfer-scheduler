@@ -1,0 +1,62 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{auditListBean.init}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">監査ログ</ui:define>
+    <ui:define name="content">
+        <h:form id="f">
+            <div class="panel">
+                <div class="form-grid">
+                    <h:outputLabel for="from" value="期間"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="from" value="#{auditListBean.from}" pt:type="date" converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        〜
+                        <h:inputText id="to" value="#{auditListBean.to}" pt:type="date" converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                    </h:panelGroup>
+                    <h:outputLabel for="actor" value="操作者"/>
+                    <h:inputText id="actor" value="#{auditListBean.actor}" size="14"/>
+                    <h:outputLabel for="action" value="操作種別"/>
+                    <h:selectOneMenu id="action" value="#{auditListBean.action}">
+                        <f:selectItem itemLabel="（すべて）" itemValue=""/>
+                        <f:selectItems value="#{auditListBean.actions}" var="a" itemValue="#{a.name()}" itemLabel="#{a.label()}（#{a.name()}）"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel for="targetId" value="対象ID"/>
+                    <h:inputText id="targetId" value="#{auditListBean.targetId}" size="14"/>
+                </div>
+                <div class="actions">
+                    <h:commandButton id="search" value="検索" action="#{auditListBean.search}" styleClass="btn"/>
+                </div>
+            </div>
+
+            <h:panelGroup rendered="#{auditListBean.page != null}">
+                <p>#{auditListBean.page.total()}件（#{auditListBean.page.page() + 1} / #{auditListBean.page.totalPages()} ページ）</p>
+                <h:dataTable value="#{auditListBean.page.items()}" var="l" styleClass="list"
+                             rendered="#{not empty auditListBean.page.items()}">
+                    <h:column><f:facet name="header">日時</f:facet>
+                        <h:outputText value="#{l.occurredAt}"><f:converter converterId="jstDateTime"/></h:outputText>
+                    </h:column>
+                    <h:column><f:facet name="header">操作者</f:facet>#{l.actor}</h:column>
+                    <h:column><f:facet name="header">操作種別</f:facet>#{auditListBean.actionLabel(l.action)}</h:column>
+                    <h:column><f:facet name="header">対象ID</f:facet>#{l.targetId}</h:column>
+                    <h:column><f:facet name="header">内容</f:facet><code>#{l.detail}</code></h:column>
+                </h:dataTable>
+                <div class="pager">
+                    <h:commandButton value="前へ" action="#{auditListBean.previous}" styleClass="btn btn-secondary"
+                                     disabled="#{not auditListBean.page.hasPrevious()}"/>
+                    <h:commandButton value="次へ" action="#{auditListBean.next}" styleClass="btn btn-secondary"
+                                     disabled="#{not auditListBean.page.hasNext()}"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

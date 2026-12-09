@@ -1,0 +1,17 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="title">メニュー</ui:define>
+    <ui:define name="content">
+        <div class="menu">
+            <h:link outcome="/customer/search"><strong>顧客検索</strong><span>顧客・口座を探し、振込予約を始める</span></h:link>
+            <h:link outcome="/reservation/list"><strong>振込予約一覧</strong><span>状態・実行予定日で絞り込み、詳細・取消</span></h:link>
+            <h:link outcome="/report/csv"><strong>取引明細CSV出力</strong><span>口座と期間を指定して CSV を出力</span></h:link>
+            <ui:fragment rendered="#{currentUser.approver}">
+                <h:link outcome="/approval/list"><strong>承認待ち一覧</strong><span>100万円以上の予約を承認・差戻し</span></h:link>
+                <h:link outcome="/audit/list"><strong>監査ログ</strong><span>操作履歴の照会</span></h:link>
+                <h:link outcome="/admin/batch"><strong>バッチ手動実行</strong><span>処理日を指定して夜間振込実行バッチを起動</span></h:link>
+            </ui:fragment>
+        </div>
+    </ui:define>
+</ui:composition>

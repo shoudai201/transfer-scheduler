@@ -1,0 +1,118 @@
+/* みなと架空銀行 振込予約管理システム（窓口担当者向け業務画面） */
+:root {
+  --ink: #1f2933;
+  --muted: #5f6b7a;
+  --line: #d5dbe3;
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --brand: #0b4f71;
+  --brand-dark: #083a53;
+  --accent: #e8f1f6;
+  --ok: #1d6b3a;
+  --warn: #8a5a00;
+  --warn-bg: #fff6e0;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a { color: var(--brand); }
+
+/* ヘッダー */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 52px;
+  background: var(--brand);
+  color: #fff;
+}
+.app-header .brand { font-weight: bold; font-size: 16px; color: #fff; text-decoration: none; }
+.app-header .brand small { font-weight: normal; opacity: .8; margin-left: 8px; }
+.app-header .user { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.app-header .role { background: rgba(255,255,255,.15); padding: 2px 8px; border-radius: 3px; }
+.app-header form { margin: 0; }
+.app-header .logout { background: transparent; border: 1px solid rgba(255,255,255,.6); color: #fff; padding: 3px 10px; border-radius: 3px; cursor: pointer; }
+
+.app-nav { background: var(--panel); border-bottom: 1px solid var(--line); padding: 0 24px; }
+.app-nav a { display: inline-block; padding: 10px 12px; text-decoration: none; color: var(--ink); }
+.app-nav a:hover { background: var(--accent); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+h1 { font-size: 20px; margin: 4px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--brand); }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; margin-bottom: 16px; }
+
+/* メッセージ（画面上部にまとめて表示） */
+.messages { list-style: none; margin: 0 0 16px; padding: 0; }
+.messages li { padding: 8px 12px; border-radius: 3px; margin-bottom: 4px; }
+.msg-error { background: var(--error-bg); color: var(--error); border-left: 4px solid var(--error); }
+.msg-warn { background: var(--warn-bg); color: var(--warn); border-left: 4px solid var(--warn); }
+.msg-info { background: #e9f5ee; color: var(--ok); border-left: 4px solid var(--ok); }
+
+/* フォーム */
+.form-grid { display: grid; grid-template-columns: 180px 1fr; gap: 10px 16px; align-items: center; }
+.form-grid > label, .form-grid > .label { color: var(--muted); font-weight: bold; }
+.req::after { content: "必須"; margin-left: 6px; font-size: 11px; color: #fff; background: var(--error); padding: 0 4px; border-radius: 2px; font-weight: normal; }
+input[type=text], input[type=password], input[type=date], select, textarea {
+  font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 3px; background: #fff;
+}
+textarea { width: 100%; }
+.invalid { border: 2px solid var(--error) !important; background: var(--error-bg) !important; }
+.hint { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.inline-radio label { margin-right: 12px; }
+.inline-radio td { padding-right: 8px; }
+
+.actions { margin-top: 16px; display: flex; gap: 8px; }
+.btn, input[type=submit].btn, button.btn {
+  font: inherit; padding: 6px 16px; border-radius: 3px; border: 1px solid var(--brand); background: var(--brand);
+  color: #fff; cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn-secondary { background: #fff; color: var(--brand); }
+.btn-secondary:hover { background: var(--accent); }
+.btn-danger { background: var(--error); border-color: var(--error); }
+.btn[disabled] { opacity: .4; cursor: not-allowed; }
+
+/* 表 */
+table.list { width: 100%; border-collapse: collapse; background: var(--panel); }
+table.list th, table.list td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.list th { background: var(--accent); white-space: nowrap; }
+table.list td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.list tr:nth-child(even) td { background: #fafbfc; }
+.empty { color: var(--muted); padding: 12px 0; }
+
+table.kv { border-collapse: collapse; }
+table.kv th, table.kv td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; }
+table.kv th { color: var(--muted); width: 180px; }
+.amount { font-size: 18px; font-weight: bold; }
+
+.status { display: inline-block; padding: 0 6px; border-radius: 3px; font-size: 12px; white-space: nowrap; border: 1px solid var(--line); }
+.status-PENDING_APPROVAL { background: var(--warn-bg); color: var(--warn); }
+.status-APPROVED { background: #e7f0fb; color: #1a4f8b; }
+.status-EXECUTED { background: #e9f5ee; color: var(--ok); }
+.status-FAILED, .status-REJECTED { background: var(--error-bg); color: var(--error); }
+.status-CANCELLED { background: #eceff2; color: var(--muted); }
+
+.pager { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.menu a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.menu a:hover { border-color: var(--brand); background: var(--accent); }
+.menu a strong { display: block; color: var(--brand); }
+.menu a span { color: var(--muted); font-size: 12px; }
+
+.login { max-width: 380px; margin: 80px auto; }
+.notice { font-size: 12px; color: var(--muted); }

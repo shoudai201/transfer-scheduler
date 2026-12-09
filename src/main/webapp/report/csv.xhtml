@@ -1,0 +1,41 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="title">取引明細CSV出力</ui:define>
+    <ui:define name="content">
+        <h:form id="f">
+            <div class="panel">
+                <div class="form-grid">
+                    <h:outputLabel for="branchCode" value="店番" styleClass="req"/>
+                    <h:inputText id="branchCode" value="#{csvExportBean.branchCode}" size="5" maxlength="3"/>
+                    <span class="label req">科目</span>
+                    <h:selectOneRadio id="accountType" value="#{csvExportBean.accountType}" styleClass="inline-radio">
+                        <f:selectItems value="#{csvExportBean.accountTypes}" var="t" itemValue="#{t}" itemLabel="#{t.label()}"/>
+                    </h:selectOneRadio>
+                    <h:outputLabel for="accountNumber" value="口座番号" styleClass="req"/>
+                    <h:inputText id="accountNumber" value="#{csvExportBean.accountNumber}" size="10" maxlength="7"
+                                 styleClass="#{component.valid ? '' : 'invalid'}"/>
+                    <h:outputLabel for="from" value="期間" styleClass="req"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="from" value="#{csvExportBean.from}" pt:type="date"
+                                     styleClass="#{component.valid ? '' : 'invalid'}" converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        〜
+                        <h:inputText id="to" value="#{csvExportBean.to}" pt:type="date"
+                                     styleClass="#{component.valid ? '' : 'invalid'}" converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        <span class="hint">最大93日</span>
+                    </h:panelGroup>
+                </div>
+                <p class="hint">Shift_JIS・CRLF の CSV（取引日時, 区分, 金額, 取引後残高, 摘要）をダウンロードします。</p>
+                <div class="actions">
+                    <h:commandButton id="export" value="CSV出力" action="#{csvExportBean.export}" styleClass="btn"/>
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

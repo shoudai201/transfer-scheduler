@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <!-- 結合テスト（DB）用。Java SE 上で RESOURCE_LOCAL として動かす。接続先はテストコードで渡す -->
+    <persistence-unit name="transfer-it" transaction-type="RESOURCE_LOCAL">
+        <class>com.example.transfer.domain.Account</class>
+        <class>com.example.transfer.domain.AppSetting</class>
+        <class>com.example.transfer.domain.AppUser</class>
+        <class>com.example.transfer.domain.AuditLog</class>
+        <class>com.example.transfer.domain.Bank</class>
+        <class>com.example.transfer.domain.BatchRunHistory</class>
+        <class>com.example.transfer.domain.Branch</class>
+        <class>com.example.transfer.domain.BusinessCalendarDay</class>
+        <class>com.example.transfer.domain.Customer</class>
+        <class>com.example.transfer.domain.FeeMaster</class>
+        <class>com.example.transfer.domain.TransactionHistory</class>
+        <class>com.example.transfer.domain.TransferReservation</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+            <property name="jakarta.persistence.validation.mode" value="none"/>
+            <!-- AP サーバ（WildFly）と同じく JPA 準拠のクエリ解釈にする -->
+            <property name="hibernate.jpa.compliance.query" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

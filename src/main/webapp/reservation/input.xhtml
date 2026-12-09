@@ -1,0 +1,113 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="from" value="#{transferWizard.fromParam}"/>
+            <f:viewAction action="#{transferWizard.initInput}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">振込予約 入力</ui:define>
+    <ui:define name="content">
+        <h:form id="f">
+            <div class="panel">
+                <h2>振込元口座</h2>
+                <div class="form-grid">
+                    <span class="label req">振込元口座</span>
+                    <h:panelGroup id="fromAccount" styleClass="field">
+                        <h:outputText value="#{transferWizard.fromDisplay}（#{transferWizard.fromHolderName}）"
+                                      rendered="#{transferWizard.fromAccountId != null}"/>
+                        <h:panelGroup styleClass="field" rendered="#{transferWizard.fromAccountId == null}">
+                            未選択です。<h:link outcome="/customer/search" value="顧客検索"/>から口座詳細を開き「この口座から振込予約」を押してください。
+                        </h:panelGroup>
+                    </h:panelGroup>
+                    <span class="label">残高</span>
+                    <h:outputText value="#{transferWizard.fromBalance}" rendered="#{transferWizard.fromAccountId != null}">
+                        <f:convertNumber pattern="#,##0 円"/>
+                    </h:outputText>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>振込先</h2>
+                <div class="form-grid">
+                    <h:outputLabel for="bankQuery" value="銀行の検索"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="bankQuery" value="#{transferWizard.bankQuery}" size="20" pt:placeholder="銀行名・カナ・コード"/>
+                        <h:commandButton value="検索" styleClass="btn btn-secondary">
+                            <f:ajax execute="bankQuery" listener="#{transferWizard.searchBanks}" render="toBankCode toBranchCode"/>
+                        </h:commandButton>
+                    </h:panelGroup>
+
+                    <h:outputLabel for="toBankCode" value="振込先銀行" styleClass="req"/>
+                    <h:selectOneMenu id="toBankCode" value="#{transferWizard.toBankCode}"
+                                     styleClass="#{component.valid ? '' : 'invalid'}">
+                        <f:selectItem itemLabel="（選択してください）" noSelectionOption="true"/>
+                        <f:selectItems value="#{transferWizard.banks}" var="b" itemValue="#{b.bankCode}"
+                                       itemLabel="#{b.bankCode} #{b.bankName}"/>
+                        <f:ajax listener="#{transferWizard.bankChanged}" render="toBranchCode"/>
+                    </h:selectOneMenu>
+
+                    <h:outputLabel for="toBranchCode" value="振込先支店" styleClass="req"/>
+                    <h:selectOneMenu id="toBranchCode" value="#{transferWizard.toBranchCode}"
+                                     styleClass="#{component.valid ? '' : 'invalid'}">
+                        <f:selectItem itemLabel="（銀行を選ぶと表示されます）" noSelectionOption="true"/>
+                        <f:selectItems value="#{transferWizard.branches}" var="br" itemValue="#{br.branchCode}"
+                                       itemLabel="#{br.branchCode} #{br.branchName}"/>
+                    </h:selectOneMenu>
+
+                    <span class="label req">科目</span>
+                    <h:selectOneRadio id="toAccountType" value="#{transferWizard.toAccountType}" styleClass="inline-radio">
+                        <f:selectItems value="#{transferWizard.accountTypes}" var="t" itemValue="#{t}" itemLabel="#{t.label()}"/>
+                    </h:selectOneRadio>
+
+                    <h:outputLabel for="toAccountNumber" value="口座番号" styleClass="req"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="toAccountNumber" value="#{transferWizard.toAccountNumber}" size="10" maxlength="7"
+                                     styleClass="#{component.valid ? '' : 'invalid'}"/>
+                        <span class="hint">数字7桁</span>
+                    </h:panelGroup>
+
+                    <h:outputLabel for="toHolderName" value="受取人名義" styleClass="req"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="toHolderName" value="#{transferWizard.toHolderName}" size="34"
+                                     styleClass="#{component.valid ? '' : 'invalid'}"/>
+                        <span class="hint">全角カタカナ・英数字・スペース・（）．－／、30文字以内</span>
+                    </h:panelGroup>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>金額・実行予定日</h2>
+                <div class="form-grid">
+                    <h:outputLabel for="amount" value="金額（円）" styleClass="req"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="amount" value="#{transferWizard.amountText}" size="14"
+                                     styleClass="#{component.valid ? '' : 'invalid'}" pt:inputmode="numeric"/>
+                        <span class="hint">1円〜99,999,999円。カンマ可。100万円以上は承認が必要です</span>
+                    </h:panelGroup>
+
+                    <h:outputLabel for="scheduledDate" value="実行予定日" styleClass="req"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="scheduledDate" value="#{transferWizard.scheduledDate}" pt:type="date"
+                                     styleClass="#{component.valid ? '' : 'invalid'}"
+                                     converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        <span class="hint">翌営業日以降、60日以内の営業日</span>
+                    </h:panelGroup>
+
+                    <h:outputLabel for="memo" value="メモ"/>
+                    <h:inputTextarea id="memo" value="#{transferWizard.memo}" rows="2"
+                                     styleClass="#{component.valid ? '' : 'invalid'}"/>
+                </div>
+            </div>
+
+            <div class="actions">
+                <h:commandButton id="toConfirm" value="確認へ" action="#{transferWizard.toConfirm}" styleClass="btn"/>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
