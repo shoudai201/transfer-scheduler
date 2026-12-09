@@ -1,0 +1,92 @@
+src/main/java/com/example/furikomi/domain/BusinessCalendarDay.java
+  s_8f4dd9e8befffd::t_9a156290e497e2 1-45
+src/main/java/com/example/furikomi/domain/FeeCategory.java
+  s_8f4dd9e8befffd::t_0338d3ccd37004 1-18
+src/main/java/com/example/furikomi/common/Exceptions.java
+  s_8f4dd9e8befffd::t_764670d626ff9c 1-37
+src/main/java/com/example/furikomi/domain/BatchRunHistory.java
+  s_8f4dd9e8befffd::t_774b0685983286 1-105
+src/main/java/com/example/furikomi/domain/Account.java
+  s_8f4dd9e8befffd::t_d89abc2060c4af 1-129
+src/main/java/com/example/furikomi/common/BusinessCalendarService.java
+  s_8f4dd9e8befffd::t_38c4ff9e338300 1-77
+src/main/java/com/example/furikomi/common/Messages.java
+  s_8f4dd9e8befffd::t_d9613c2dbfc1a4 1-34
+src/main/java/com/example/furikomi/domain/TransactionDirection.java
+  s_8f4dd9e8befffd::t_438beeadac0675 1-17
+src/main/java/com/example/furikomi/common/MessageId.java
+  s_8f4dd9e8befffd::t_a12ed9e425fb56 1-68
+src/main/java/com/example/furikomi/domain/AppSetting.java
+  s_8f4dd9e8befffd::t_fd3893ba0a9c1b 1-37
+src/main/java/com/example/furikomi/common/ClockProducer.java
+  s_8f4dd9e8befffd::t_8564a078192b37 1-18
+src/test/java/com/example/furikomi/service/FeeCalculatorTest.java
+  s_8f4dd9e8befffd::t_0cc51e5edac7af 1-80
+src/main/java/com/example/furikomi/domain/TransactionHistory.java
+  s_8f4dd9e8befffd::t_66ca412320b3f9 1-95
+src/main/java/com/example/furikomi/domain/AccountType.java
+  s_8f4dd9e8befffd::t_9ee4cf15cb8b12 1-17
+src/main/java/com/example/furikomi/common/BusinessException.java
+  s_8f4dd9e8befffd::t_d0598055c69ece 1-51
+src/main/java/com/example/furikomi/domain/AccountStatus.java
+  s_8f4dd9e8befffd::t_b5eaf7841aa716 1-17
+src/main/java/com/example/furikomi/service/FeeCalculator.java
+  s_8f4dd9e8befffd::t_ba4670933b5f57 1-58
+src/main/java/com/example/furikomi/domain/TransferStatus.java
+  s_8f4dd9e8befffd::t_2502666a44677d 1-66
+src/main/java/com/example/furikomi/domain/Customer.java
+  s_8f4dd9e8befffd::t_0c1dac2cc0c5cb 1-76
+src/main/java/com/example/furikomi/common/AuditLogger.java
+  s_8f4dd9e8befffd::t_47b5ebef5181ee 1-75
+src/main/java/com/example/furikomi/common/Operator.java
+  s_8f4dd9e8befffd::t_32d7e287f2631d 1-25
+src/main/java/com/example/furikomi/common/Masking.java
+  s_8f4dd9e8befffd::t_adb12ab359bb20 1-32
+src/main/java/com/example/furikomi/common/SystemClock.java
+  s_8f4dd9e8befffd::t_4c245b0065bb03 1-52
+src/main/java/com/example/furikomi/domain/FeeMaster.java
+  s_8f4dd9e8befffd::t_8b8e6dc66b2dc6 1-79
+src/main/java/com/example/furikomi/domain/Branch.java
+  s_8f4dd9e8befffd::t_f6f68d1afe3816 1-88
+src/test/java/com/example/furikomi/domain/TransferStatusTest.java
+  s_8f4dd9e8befffd::t_0506236d6ea0b8 1-67
+src/main/java/com/example/furikomi/domain/TransferReservation.java
+  s_8f4dd9e8befffd::t_758e0e512fe796 1-2,5-129,131-132,134-252
+  s_8f4dd9e8befffd::t_a421b4bd650e21 3-4
+  s_8f4dd9e8befffd::t_45c12f2931fb81 130,133
+src/test/java/com/example/furikomi/common/BusinessCalendarServiceTest.java
+  s_8f4dd9e8befffd::t_328c890bc54cec 1-55
+src/test/java/com/example/furikomi/domain/TransferReservationTest.java
+  s_8f4dd9e8befffd::t_ff73b4f1f6eadd 1-85
+src/main/java/com/example/furikomi/domain/AppUser.java
+  s_8f4dd9e8befffd::t_6eae669648b143 1-47
+src/main/java/com/example/furikomi/domain/FailureCode.java
+  s_8f4dd9e8befffd::t_2726495938e10e 1-20
+src/main/java/com/example/furikomi/common/AuditAction.java
+  s_8f4dd9e8befffd::t_d317827f62a382 1-35
+src/test/java/com/example/furikomi/common/MaskingTest.java
+  s_8f4dd9e8befffd::t_e0c50ee627bd7a 1-21
+src/main/java/com/example/furikomi/domain/AuditLog.java
+  s_8f4dd9e8befffd::t_24e88ebf0a79b9 1-71
+src/main/resources/messages.properties
+  s_8f4dd9e8befffd::t_70a51dc8a69c5a 10
+  s_8f4dd9e8befffd::t_3585b220277ac3 1-9,11-62
+src/main/java/com/example/furikomi/domain/Bank.java
+  s_8f4dd9e8befffd::t_82ab146c2f94ba 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "794209ec422da481d1a4ac54cb09180be2508f1a",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
