@@ -1,0 +1,74 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{transferListBean.init}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">振込予約 一覧</ui:define>
+    <ui:define name="content">
+        <h:form id="f">
+            <div class="panel">
+                <div class="form-grid">
+                    <span class="label">状態</span>
+                    <h:selectManyCheckbox id="statuses" value="#{transferListBean.statuses}" styleClass="inline-radio">
+                        <f:selectItems value="#{transferListBean.selectableStatuses}" var="s" itemValue="#{s.name()}"
+                                       itemLabel="#{s.label()}"/>
+                    </h:selectManyCheckbox>
+                    <h:outputLabel for="scheduledFrom" value="実行予定日"/>
+                    <h:panelGroup styleClass="field">
+                        <h:inputText id="scheduledFrom" value="#{transferListBean.scheduledFrom}" pt:type="date"
+                                     converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        〜
+                        <h:inputText id="scheduledTo" value="#{transferListBean.scheduledTo}" pt:type="date"
+                                     converterMessage="#{msg['E-COM-DATE']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                    </h:panelGroup>
+                    <h:outputLabel for="fromAccountNumber" value="振込元口座番号"/>
+                    <h:inputText id="fromAccountNumber" value="#{transferListBean.fromAccountNumber}" size="10" maxlength="7"/>
+                    <h:outputLabel for="createdBy" value="登録者"/>
+                    <h:inputText id="createdBy" value="#{transferListBean.createdBy}" size="14"/>
+                </div>
+                <div class="actions">
+                    <h:commandButton id="search" value="検索" action="#{transferListBean.search}" styleClass="btn"/>
+                </div>
+            </div>
+
+            <h:panelGroup rendered="#{transferListBean.page != null}">
+                <p>#{transferListBean.page.total()}件（#{transferListBean.page.page() + 1} / #{transferListBean.page.totalPages()} ページ）</p>
+                <h:dataTable id="list" value="#{transferListBean.page.items()}" var="t" styleClass="list"
+                             rendered="#{not empty transferListBean.page.items()}">
+                    <h:column><f:facet name="header">予約ID</f:facet>
+                        <h:link outcome="/transfer/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
+                    </h:column>
+                    <h:column><f:facet name="header">実行予定日</f:facet>
+                        <h:outputText value="#{t.scheduledDate()}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText>
+                    </h:column>
+                    <h:column><f:facet name="header">振込元</f:facet>#{t.fromDisplay()}</h:column>
+                    <h:column><f:facet name="header">振込先</f:facet>#{t.toBankName()} #{t.toBranchName()}<br/>#{t.toDisplay()}</h:column>
+                    <h:column><f:facet name="header">金額</f:facet>
+                        <h:outputText value="#{t.amount()}"><f:convertNumber pattern="#,##0"/></h:outputText>
+                    </h:column>
+                    <h:column><f:facet name="header">手数料</f:facet>
+                        <h:outputText value="#{t.fee()}"><f:convertNumber pattern="#,##0"/></h:outputText>
+                    </h:column>
+                    <h:column><f:facet name="header">状態</f:facet><span class="status status-#{t.status()}">#{t.status().label()}</span></h:column>
+                    <h:column><f:facet name="header">登録者</f:facet>#{t.createdBy()}</h:column>
+                </h:dataTable>
+                <p class="empty"><h:outputText value="該当する予約はありません。" rendered="#{empty transferListBean.page.items()}"/></p>
+                <div class="pager">
+                    <h:commandButton value="前へ" action="#{transferListBean.previous}" styleClass="btn btn-secondary"
+                                     disabled="#{not transferListBean.page.hasPrevious()}"/>
+                    <h:commandButton value="次へ" action="#{transferListBean.next}" styleClass="btn btn-secondary"
+                                     disabled="#{not transferListBean.page.hasNext()}"/>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>

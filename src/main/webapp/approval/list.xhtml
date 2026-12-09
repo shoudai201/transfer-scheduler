@@ -1,0 +1,45 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{approvalBean.init}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">承認待ち一覧</ui:define>
+    <ui:define name="content">
+        <p class="hint">自分が登録した予約は承認・差戻しできません。差戻しには理由（200文字以内）が必要です。</p>
+        <h:form id="f">
+            <h:dataTable id="pending" value="#{approvalBean.pending}" var="t" styleClass="list"
+                         rendered="#{not empty approvalBean.pending}">
+                <h:column><f:facet name="header">予約ID</f:facet>
+                    <h:link outcome="/transfer/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
+                </h:column>
+                <h:column><f:facet name="header">実行予定日</f:facet>
+                    <h:outputText value="#{t.scheduledDate()}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">振込元</f:facet>#{t.fromDisplay()}<br/>#{t.fromHolderName()}</h:column>
+                <h:column><f:facet name="header">振込先</f:facet>#{t.toBankName()} #{t.toBranchName()}<br/>#{t.toDisplay()} #{t.toHolderName()}</h:column>
+                <h:column><f:facet name="header">金額</f:facet>
+                    <h:outputText value="#{t.amount()}"><f:convertNumber pattern="#,##0"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">登録者</f:facet>#{t.createdBy()}</h:column>
+                <h:column>
+                    <f:facet name="header">操作</f:facet>
+                    <h:commandButton value="承認" action="#{approvalBean.approve(t)}" styleClass="btn"
+                                     disabled="#{not approvalBean.canApprove(t)}"/>
+                    <div style="margin-top:6px">
+                        <h:inputTextarea value="#{approvalBean.reasons[t.id()]}" rows="2" cols="24"
+                                         pt:placeholder="差戻し理由" pt:maxlength="200"
+                                         disabled="#{not approvalBean.canApprove(t)}"/>
+                        <h:commandButton value="差戻し" action="#{approvalBean.reject(t)}" styleClass="btn btn-danger"
+                                         disabled="#{not approvalBean.canApprove(t)}"/>
+                    </div>
+                </h:column>
+            </h:dataTable>
+            <p class="empty"><h:outputText value="承認待ちの予約はありません。" rendered="#{empty approvalBean.pending}"/></p>
+        </h:form>
+    </ui:define>
+</ui:composition>

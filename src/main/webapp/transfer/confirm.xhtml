@@ -1,0 +1,38 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{transferWizard.initConfirm}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">振込予約 確認</ui:define>
+    <ui:define name="content">
+        <ui:fragment rendered="#{transferWizard.preview != null}">
+            <div class="panel">
+                <table class="kv">
+                    <tr><th>振込元口座</th><td>#{transferWizard.preview.fromDisplay()}（#{transferWizard.preview.fromHolderName()}）</td></tr>
+                    <tr><th>振込先銀行</th><td>#{transferWizard.preview.input().toBankCode()} #{transferWizard.preview.toBankName()}</td></tr>
+                    <tr><th>振込先支店</th><td>#{transferWizard.preview.input().toBranchCode()} #{transferWizard.preview.toBranchName()}</td></tr>
+                    <tr><th>科目・口座番号</th><td>#{transferWizard.preview.input().toAccountType().label()} #{transferWizard.preview.input().toAccountNumber()}</td></tr>
+                    <tr><th>受取人名義</th><td>#{transferWizard.preview.input().toHolderName()}</td></tr>
+                    <tr><th>金額</th><td class="amount"><h:outputText value="#{transferWizard.preview.input().amount()}"><f:convertNumber pattern="#,##0"/></h:outputText> 円</td></tr>
+                    <tr><th>手数料</th><td><h:outputText value="#{transferWizard.preview.fee()}"><f:convertNumber pattern="#,##0"/></h:outputText> 円（#{transferWizard.preview.feeCategory().label()}）</td></tr>
+                    <tr><th>出金合計</th><td class="amount"><h:outputText value="#{transferWizard.preview.total()}"><f:convertNumber pattern="#,##0"/></h:outputText> 円</td></tr>
+                    <tr><th>現在の残高</th><td><h:outputText value="#{transferWizard.preview.fromBalance()}"><f:convertNumber pattern="#,##0"/></h:outputText> 円</td></tr>
+                    <tr><th>実行予定日</th><td><h:outputText value="#{transferWizard.preview.input().scheduledDate()}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText></td></tr>
+                    <tr><th>承認</th><td>#{transferWizard.preview.approvalRequired() ? '必要（承認者の承認後に実行されます）' : '不要（登録と同時に承認済になります）'}</td></tr>
+                    <tr><th>メモ</th><td>#{transferWizard.preview.input().memo()}</td></tr>
+                </table>
+            </div>
+            <h:form id="f">
+                <input type="hidden" name="transferToken" value="#{transferWizard.token}"/>
+                <div class="actions">
+                    <h:commandButton id="back" value="戻る" action="#{transferWizard.back}" styleClass="btn btn-secondary"/>
+                    <h:commandButton id="confirm" value="確定" action="#{transferWizard.confirm}" styleClass="btn"/>
+                </div>
+            </h:form>
+        </ui:fragment>
+    </ui:define>
+</ui:composition>
