@@ -75,7 +75,7 @@
 | DB | PostgreSQL（Docker Compose） | 初期データは SQL スクリプトで投入（12章） |
 | ビルド | Maven（Maven Wrapper 同梱） | |
 | テスト | JUnit 5, Mockito, AssertJ, REST Assured, Testcontainers（結合）, JaCoCo | 初期状態でカバレッジ 50% 程度に留め、テスト追加を課題化する（14章） |
-| CI | GitHub Actions（または社内 GitLab CI） | `./mvnw verify` が通ることを完了条件にする |
+| CI | GitHub Actions（または社内 GitLab CI） | ビルドとテストを自動実行し、`./mvnw verify` が通ることを完了条件にする（15章） |
 
 起動手順は `docker compose up` → `./mvnw package` → デプロイの 3 ステップ以内に収め、README に記載する（13章）。
 
@@ -443,3 +443,59 @@ erDiagram
 - [ ] CSV が Shift_JIS・CRLF・エスケープ規則どおり
 - [ ] `./mvnw verify` が成功する
 - [ ] JaCoCo の行カバレッジは初期状態で 50% 程度に留める（テスト追加を改修課題にするため。カバレッジ目標値による失敗判定は設けない）
+- [ ] CI（15章）のワークフローが main ブランチ向け PR で成功する
+
+---
+
+## 15. CI/CD
+
+ビルドとテストを CI で自動実行し、`./mvnw verify` が通ることをマージの条件にする。デプロイ（CD）は本サンプルの範囲外とし、ビルド成果物（war）を保存するところまでを扱う。
+
+### 15.1 基盤
+
+| 項目 | 内容 |
+| --- | --- |
+| CI サービス | GitHub Actions（社内 GitLab CI に移す場合も、ジョブ構成と完了条件は同じにする） |
+| 定義ファイル | `.github/workflows/ci.yml` |
+| 実行環境 | `ubuntu-latest`（Testcontainers のため Docker を使える環境） |
+| Java | 17（Temurin）。Maven のローカルリポジトリをキャッシュする |
+| ビルドツール | 同梱の Maven Wrapper（`./mvnw`）を使い、CI 独自の Maven は使わない |
+
+### 15.2 起動条件
+
+- すべてのブランチへの push
+- `main` ブランチ向けの Pull Request（作成・更新時）
+- 手動実行（workflow_dispatch）
+
+### 15.3 ジョブ
+
+| 順 | ジョブ | 実行内容 | 失敗時 |
+| --- | --- | --- | --- |
+| 1 | build | `./mvnw -B -q package -DskipTests`（コンパイルと war 作成） | 以降のジョブを実行しない |
+| 2 | test | `./mvnw -B -q test`（単体テスト） | 失敗 |
+| 3 | verify | `./mvnw -B -q verify`（Testcontainers + PostgreSQL による結合テスト、REST Assured による API テストを含む） | 失敗 |
+
+- test と verify は build の成功後に実行する
+- テストの除外指定（`-DskipTests`、`-Dmaven.test.failure.ignore` 等）は build ジョブ以外で使わない
+
+### 15.4 成果物
+
+ワークフローの成果物（artifact）として次を保存する。テストが失敗した場合も保存する。
+
+| 成果物 | パス |
+| --- | --- |
+| war | `target/furikomi.war` |
+| テスト結果 | `target/surefire-reports/`、`target/failsafe-reports/` |
+| カバレッジレポート | `target/site/jacoco/` |
+
+- カバレッジは可視化のみで、目標値による失敗判定は設けない（14章）
+
+### 15.5 マージ条件
+
+- `main` ブランチは保護し、CI（test・verify）の成功と人のレビュー承認を Pull Request のマージ条件にする（ブランチ保護の設定はリポジトリ管理者が行う）
+- CI を通すためにテストを弱める・削除する・`@Disabled` にする場合は、理由を PR 説明に書き、人の確認を取る
+
+### 15.6 制約
+
+- CI からも外部 SaaS・外部 API には接続しない。例外として、依存ライブラリの取得（Maven Central）とコンテナイメージの取得（PostgreSQL）は許可する
+- 開発用パスワード等の秘密情報はワークフロー定義に直接書かず、テストでは `.env.sample` の値またはテストコード内の架空値を使う
