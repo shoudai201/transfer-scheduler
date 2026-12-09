@@ -48,6 +48,7 @@ com.example.furikomi
 - 状態遷移は `TransferStatus` の遷移メソッド経由で行い、`setStatus` を外から直接呼ばない
 - 業務エラーは `BusinessException`（メッセージ ID 付き）を投げる。メッセージ本文は `messages.properties` に置く
 - 画面・メッセージ・コメントは日本語、識別子は英語
+- Claude Code の応答（説明・確認の質問・完了報告・コミットメッセージ）は日本語で行う。確認したいことがあるときも日本語で聞く
 - ログに口座番号・氏名をそのまま出さない（マスク関数 `Masking` を使う）
 
 ## 変更時の約束
