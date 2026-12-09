@@ -1,4 +1,4 @@
-# 振込予約管理システム（furikomi-sample）仕様書
+# 振込予約管理システム（transfer-sample）仕様書
 
 版: 1.2（2026-12-09）
 対象: Claude Code による実装・改修の試行用サンプルアプリ
@@ -85,7 +85,7 @@
 社内でよくある層構造に寄せる。
 
 ```
-com.example.furikomi
+com.example.transfer
 ├── web        // Faces の Backing Bean、画面用 DTO
 ├── api        // REST リソース、API 用 DTO、例外マッパー
 ├── service    // 業務ロジック（@Stateless）。トランザクション境界
@@ -209,11 +209,11 @@ FEE_MASTER で管理する（初期値は下表）。境界は「3万円未満�
 | SC02 | メニュー | /index.xhtml | 全員 |
 | SC03 | 顧客検索 | /customer/search.xhtml | 全員 |
 | SC04 | 口座詳細 | /account/detail.xhtml?no= | 全員 |
-| SC05 | 振込予約 入力 | /transfer/input.xhtml | 全員 |
-| SC06 | 振込予約 確認 | /transfer/confirm.xhtml | 全員 |
-| SC07 | 振込予約 完了 | /transfer/complete.xhtml | 全員 |
-| SC08 | 振込予約 一覧 | /transfer/list.xhtml | 全員 |
-| SC09 | 振込予約 詳細 | /transfer/detail.xhtml?id= | 全員 |
+| SC05 | 振込予約 入力 | /reservation/input.xhtml | 全員 |
+| SC06 | 振込予約 確認 | /reservation/confirm.xhtml | 全員 |
+| SC07 | 振込予約 完了 | /reservation/complete.xhtml | 全員 |
+| SC08 | 振込予約 一覧 | /reservation/list.xhtml | 全員 |
+| SC09 | 振込予約 詳細 | /reservation/detail.xhtml?id= | 全員 |
 | SC10 | 承認待ち一覧 | /approval/list.xhtml | APPROVER |
 | SC11 | 取引明細CSV出力 | /report/csv.xhtml | 全員 |
 | SC12 | 監査ログ | /audit/list.xhtml | APPROVER |
@@ -296,7 +296,7 @@ FEE_MASTER で管理する（初期値は下表）。境界は「3万円未満�
 
 ## 8. 外部API（REST, JSON）
 
-ベースパス: `/furikomi/api/v1`。認証: Basic（API_CLIENT ロール）。
+ベースパス: `/transfer/api/v1`。認証: Basic（API_CLIENT ロール）。
 
 | メソッド | パス | 内容 |
 | --- | --- | --- |
@@ -485,7 +485,7 @@ erDiagram
 
 | 成果物 | パス |
 | --- | --- |
-| war | `target/furikomi.war` |
+| war | `target/transfer.war` |
 | テスト結果 | `target/surefire-reports/`、`target/failsafe-reports/` |
 | カバレッジレポート | `target/site/jacoco/` |
 

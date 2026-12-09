@@ -8,11 +8,11 @@
 
     <!-- データソース（接続先は環境変数で差し替える。DECISIONS.md D11） -->
     <data-source>
-        <name>java:app/jdbc/furikomi</name>
+        <name>java:app/jdbc/transfer</name>
         <class-name>org.postgresql.ds.PGSimpleDataSource</class-name>
-        <url>jdbc:postgresql://${env.DB_HOST:localhost}:${env.DB_PORT:5432}/${env.DB_NAME:furikomi}</url>
-        <user>${env.DB_USER:furikomi}</user>
-        <password>${env.DB_PASSWORD:furikomi-dev}</password>
+        <url>jdbc:postgresql://${env.DB_HOST:localhost}:${env.DB_PORT:5432}/${env.DB_NAME:transfer}</url>
+        <user>${env.DB_USER:transfer}</user>
+        <password>${env.DB_PASSWORD:transfer-dev}</password>
         <transactional>true</transactional>
         <initial-pool-size>2</initial-pool-size>
         <max-pool-size>20</max-pool-size>

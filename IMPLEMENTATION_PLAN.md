@@ -1,4 +1,4 @@
-# 実装計画（furikomi-sample）
+# 実装計画（transfer-sample）
 
 仕様は [SPEC.md](SPEC.md)、判断の記録は [DECISIONS.md](DECISIONS.md) を参照。
 フェーズは上から順に進める。各フェーズの完了条件は「`./mvnw -q verify` が通ること」と「下表の成果物がそろっていること」。
@@ -24,4 +24,4 @@
 | --- | --- | --- | --- |
 | 単体 | `*Test.java` | `./mvnw test`（surefire） | Mockito でリポジトリを差し替える。DB・コンテナ不要 |
 | 結合（DB） | `*IT.java`（`it` 以外のパッケージ） | `./mvnw verify`（failsafe） | Testcontainers の PostgreSQL に Flyway で V1/V2 を流し、Java SE の JPA（Hibernate）で repository・service を動かす |
-| 結合（API） | `com.example.furikomi.it.*IT.java` | `./mvnw verify`（failsafe） | Testcontainers で war 入りの WildFly と PostgreSQL を起動し、REST Assured で 8章の API を叩く |
+| 結合（API） | `com.example.transfer.it.*IT.java` | `./mvnw verify`（failsafe） | Testcontainers で war 入りの WildFly と PostgreSQL を起動し、REST Assured で 8章の API を叩く |

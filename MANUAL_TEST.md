@@ -1,4 +1,4 @@
-# 画面の手動テスト手順（furikomi-sample）
+# 画面の手動テスト手順（transfer-sample）
 
 画面（SC01〜SC13）は自動テストの対象外のため、この手順で確認する。仕様は [SPEC.md](SPEC.md) の 6章を参照。
 
@@ -11,7 +11,7 @@ docker compose down -v              # 初期データから始め直す場合の
 docker compose up -d --build
 ```
 
-- URL: http://localhost:8080/furikomi/
+- URL: http://localhost:8080/transfer/
 - ユーザー（パスワードは `.env.sample` の `DEV_USER_PASSWORD`）: `operator01`・`operator02`（担当者）、`approver01`（承認者）
 - 初期データの日付は DB 作成日からの相対日付。以下の「予約 #25」などは初期データの予約 ID
 - 主な初期データ: 口座 001-普通-1000001（ヤマダ タロウ、残高あり）、002-普通-1001037（残高 0）、003-普通-1001074（解約済）
@@ -22,10 +22,10 @@ docker compose up -d --build
 
 | # | 操作 | 期待結果 | 結果 |
 | --- | --- | --- | --- |
-| 1 | ログインせずに /furikomi/transfer/list.xhtml を開く | ログイン画面に移る | |
+| 1 | ログインせずに /transfer/reservation/list.xhtml を開く | ログイン画面に移る | |
 | 2 | 誤ったパスワードでログイン | 「ユーザーIDまたはパスワードが正しくありません」。監査ログに LOGIN_FAILED | |
 | 3 | operator01 でログイン | メニューに承認待ち一覧・監査ログ・バッチ手動実行が出ない | |
-| 4 | operator01 で /furikomi/approval/list.xhtml を直接開く | 403 画面 | |
+| 4 | operator01 で /transfer/approval/list.xhtml を直接開く | 403 画面 | |
 | 5 | 存在しない URL を開く | 404 画面 | |
 | 6 | ログアウト | ログイン画面に戻り、戻るボタンで業務画面を表示できない | |
 

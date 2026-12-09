@@ -1,5 +1,5 @@
 # みなと架空銀行 振込予約管理システム（WildFly に war をデプロイする）
-# 事前に ./mvnw -q package で target/furikomi.war を作っておくこと
+# 事前に ./mvnw -q package で target/transfer.war を作っておくこと
 FROM quay.io/wildfly/wildfly:34.0.1.Final-jdk17
 
 ENV TZ=Asia/Tokyo \
@@ -11,7 +11,7 @@ RUN /opt/jboss/wildfly/bin/jboss-cli.sh --file=/tmp/wildfly-config.cli \
  && rm -rf /opt/jboss/wildfly/standalone/configuration/standalone_xml_history \
            /opt/jboss/wildfly/standalone/data /opt/jboss/wildfly/standalone/log
 
-COPY target/furikomi.war /opt/jboss/wildfly/standalone/deployments/furikomi.war
+COPY target/transfer.war /opt/jboss/wildfly/standalone/deployments/transfer.war
 
 EXPOSE 8080
 CMD ["/opt/jboss/wildfly/bin/standalone.sh", "-b", "0.0.0.0"]

@@ -25,8 +25,8 @@ jobs:
       - name: Upload war
         uses: actions/upload-artifact@v4
         with:
-          name: furikomi-war
-          path: target/furikomi.war
+          name: transfer-war
+          path: target/transfer.war
 
   test:
     needs: build
@@ -69,7 +69,7 @@ jobs:
         with:
           name: verify-reports
           path: |
-            target/furikomi.war
+            target/transfer.war
             target/surefire-reports/
             target/failsafe-reports/
             target/site/jacoco/

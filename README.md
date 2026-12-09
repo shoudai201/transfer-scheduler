@@ -1,4 +1,4 @@
-# transfer-scheduler（furikomi-sample）
+# transfer-scheduler
 
 架空の銀行「みなと架空銀行」の振込予約管理システム。窓口担当者が振込を「予約」として登録し、承認を経て、実行予定日の夜間バッチで実行する。
 
@@ -18,7 +18,7 @@ Jakarta EE 10 / Java 17 / Maven / WildFly / PostgreSQL。画面は Jakarta Faces
 ```
 cp .env.sample .env                      # 0. 初回のみ（値はすべて開発用の架空の値）
 docker compose up -d db                  # 1. DB を起動
-./mvnw -q package -DskipTests            # 2. ビルド（target/furikomi.war）
+./mvnw -q package -DskipTests            # 2. ビルド（target/transfer.war）
 docker compose up -d --build             # 3. war 入りの WildFly イメージを作って起動
 ```
 
@@ -26,11 +26,11 @@ docker compose up -d --build             # 3. war 入りの WildFly イメージ
 - war を作り直したら `docker compose up -d --build` で再デプロイする
 - 初期データから始め直す: `docker compose down -v`（開発用 DB のデータは消える）
 
-画面: http://localhost:8080/furikomi/ （開発用ユーザーのパスワードは `.env.sample` を参照）
+画面: http://localhost:8080/transfer/ （開発用ユーザーのパスワードは `.env.sample` を参照）
 
 開発用ユーザー: `operator01`・`operator02`（担当者）、`approver01`（承認者）、`api-client`（外部 API）
 
-外部 API の例: `curl -u api-client:{パスワード} http://localhost:8080/furikomi/api/v1/transfers/1`
+外部 API の例: `curl -u api-client:{パスワード} http://localhost:8080/transfer/api/v1/transfers/1`
 
 テスト:
 

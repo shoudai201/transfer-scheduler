@@ -22,7 +22,7 @@
                     <tr><th>状態</th><td>#{accountDetailBean.detail.account().status.label()}</td></tr>
                 </table>
                 <div class="actions">
-                    <h:button value="この口座から振込予約" outcome="/transfer/input" styleClass="btn"
+                    <h:button value="この口座から振込予約" outcome="/reservation/input" styleClass="btn"
                               disabled="#{not accountDetailBean.detail.account().active}">
                         <f:param name="from" value="#{accountDetailBean.detail.account().accountId}"/>
                     </h:button>
@@ -33,7 +33,7 @@
             <h:dataTable value="#{accountDetailBean.unexecuted}" var="t" styleClass="list"
                          rendered="#{not empty accountDetailBean.unexecuted}">
                 <h:column><f:facet name="header">予約ID</f:facet>
-                    <h:link outcome="/transfer/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
+                    <h:link outcome="/reservation/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
                 </h:column>
                 <h:column><f:facet name="header">実行予定日</f:facet>
                     <h:outputText value="#{t.scheduledDate()}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText>

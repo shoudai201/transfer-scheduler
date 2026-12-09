@@ -15,7 +15,7 @@
             <h:dataTable id="pending" value="#{approvalBean.pending}" var="t" styleClass="list"
                          rendered="#{not empty approvalBean.pending}">
                 <h:column><f:facet name="header">予約ID</f:facet>
-                    <h:link outcome="/transfer/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
+                    <h:link outcome="/reservation/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
                 </h:column>
                 <h:column><f:facet name="header">実行予定日</f:facet>
                     <h:outputText value="#{t.scheduledDate()}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText>

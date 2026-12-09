@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>furikomi</artifactId>
+    <artifactId>transfer</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>war</packaging>
-    <name>furikomi-sample</name>
+    <name>transfer-sample</name>
     <description>みなと架空銀行 振込予約管理システム（Claude Code 試行用サンプル）</description>
 
     <properties>
@@ -141,7 +141,7 @@
     </dependencies>
 
     <build>
-        <finalName>furikomi</finalName>
+        <finalName>transfer</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

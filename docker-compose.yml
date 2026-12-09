@@ -3,9 +3,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: ${DB_NAME:-furikomi}
-      POSTGRES_USER: ${DB_USER:-furikomi}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-furikomi-dev}
+      POSTGRES_DB: ${DB_NAME:-transfer}
+      POSTGRES_USER: ${DB_USER:-transfer}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-transfer-dev}
       TZ: Asia/Tokyo
     ports:
       - "5432:5432"
@@ -25,9 +25,9 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: "5432"
-      DB_NAME: ${DB_NAME:-furikomi}
-      DB_USER: ${DB_USER:-furikomi}
-      DB_PASSWORD: ${DB_PASSWORD:-furikomi-dev}
+      DB_NAME: ${DB_NAME:-transfer}
+      DB_USER: ${DB_USER:-transfer}
+      DB_PASSWORD: ${DB_PASSWORD:-transfer-dev}
     ports:
       - "8080:8080"
 

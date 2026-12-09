@@ -4,20 +4,20 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
              version="3.0">
     <!-- スキーマは Flyway（db/migration）で管理する。JPA にスキーマを作らせない -->
-    <persistence-unit name="furikomi" transaction-type="JTA">
-        <jta-data-source>java:app/jdbc/furikomi</jta-data-source>
-        <class>com.example.furikomi.domain.Account</class>
-        <class>com.example.furikomi.domain.AppSetting</class>
-        <class>com.example.furikomi.domain.AppUser</class>
-        <class>com.example.furikomi.domain.AuditLog</class>
-        <class>com.example.furikomi.domain.Bank</class>
-        <class>com.example.furikomi.domain.BatchRunHistory</class>
-        <class>com.example.furikomi.domain.Branch</class>
-        <class>com.example.furikomi.domain.BusinessCalendarDay</class>
-        <class>com.example.furikomi.domain.Customer</class>
-        <class>com.example.furikomi.domain.FeeMaster</class>
-        <class>com.example.furikomi.domain.TransactionHistory</class>
-        <class>com.example.furikomi.domain.TransferReservation</class>
+    <persistence-unit name="transfer" transaction-type="JTA">
+        <jta-data-source>java:app/jdbc/transfer</jta-data-source>
+        <class>com.example.transfer.domain.Account</class>
+        <class>com.example.transfer.domain.AppSetting</class>
+        <class>com.example.transfer.domain.AppUser</class>
+        <class>com.example.transfer.domain.AuditLog</class>
+        <class>com.example.transfer.domain.Bank</class>
+        <class>com.example.transfer.domain.BatchRunHistory</class>
+        <class>com.example.transfer.domain.Branch</class>
+        <class>com.example.transfer.domain.BusinessCalendarDay</class>
+        <class>com.example.transfer.domain.Customer</class>
+        <class>com.example.transfer.domain.FeeMaster</class>
+        <class>com.example.transfer.domain.TransactionHistory</class>
+        <class>com.example.transfer.domain.TransferReservation</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <property name="jakarta.persistence.schema-generation.database.action" value="none"/>

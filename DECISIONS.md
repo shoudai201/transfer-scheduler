@@ -20,7 +20,7 @@
 | # | 区分 | 内容 |
 | --- | --- | --- |
 | D10 | 判断 | Flyway の migration 一覧は `ServletContext#getResourcePaths("/WEB-INF/classes/db/migration/")` で取得して Flyway に渡す。WildFly の VFS 上では Flyway 標準のクラスパス走査に `org.jboss.vfs` が必要になり、ベンダー固有モジュールへの依存を避けるため |
-| D11 | 判断 | データソースは標準の `web.xml` `<data-source>`（`java:app/jdbc/furikomi`）で定義し、JDBC ドライバは war に同梱する。接続先は環境変数（`${env.DB_HOST:localhost}` 形式）で差し替える |
+| D11 | 判断 | データソースは標準の `web.xml` `<data-source>`（`java:app/jdbc/transfer`）で定義し、JDBC ドライバは war に同梱する。接続先は環境変数（`${env.DB_HOST:localhost}` 形式）で差し替える |
 | D12 | 判断 | WildFly 側の設定（Jakarta Security を有効にする `integrated-jaspi=false`、標準記述子のプロパティ置換）は `docker/wildfly-config.cli` に置き、`Dockerfile` で適用する。アプリ側（`WEB-INF/`）のベンダー固有ファイルは作らない |
 | D13 | 判断 | 現在時刻のタイムゾーンは Asia/Tokyo 固定。`common.ClockProducer` が `Clock.system(Asia/Tokyo)` を生成し、`SystemClock` 経由で使う |
 | D14 | 判断 | 依存の向きの例外: `domain` は `common` の例外クラス（`BusinessException`・`MessageId`）だけを参照してよい。SPEC 4章「許可されない遷移は BusinessException」を満たすため。`common` のうち DB を使うクラス（`BusinessCalendarService`・`AuditLogger`）は repository を使う |
@@ -66,3 +66,5 @@
 | D55 | 判断 | API の `status` は複数指定可。`status=A&status=B` と `status=A,B` の両方を受け付け、未定義の値は 400 |
 | D56 | 判断 | API に 403（認証済みだが API_CLIENT ロールがない）を返すケースを設ける。画面用ユーザー（OPERATOR 等）の Basic 認証は 403 |
 | D57 | 判断 | JaCoCo は surefire・failsafe の両方で計測するが、WildFly コンテナ内で動く `api`・`web` は計測対象外になる（初期の行カバレッジは約 44%。SPEC 14章の「50% 程度」の範囲とみなす） |
+| D58 | 確認済 | 識別子の `furikomi` を英語の `transfer` に統一する（2026-12-09、依頼による）。対象: パッケージ `com.example.transfer`、war・コンテキストパス `/transfer/`、Maven の artifactId・finalName、JNDI 名 `java:app/jdbc/transfer`、永続化ユニット名、開発用 DB 名・ユーザー・パスワード（`.env.sample`）、Docker・CI の名称、各ドキュメント。既存の開発用 DB は名前が変わるため `docker compose down -v` で作り直す。URL は `/transfer/reservation/list.xhtml` のように重なるが、そのままとする |
+| D59 | 確認済 | URL の transfer が重ならないよう、画面のフォルダ transfer/（SC05〜SC09）を reservation/ に改める（例: /transfer/reservation/list.xhtml）。コンテキストパス /transfer/ と API の /transfer/api/v1/transfers は変えない |

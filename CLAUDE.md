@@ -1,4 +1,4 @@
-# CLAUDE.md — furikomi-sample
+# CLAUDE.md — transfer-sample
 
 架空の銀行「みなと架空銀行」の振込予約管理システム。社内で Claude Code による開発・改修を試すためのサンプルアプリ。
 実在の銀行・顧客・口座とは無関係で、データはすべて架空。
@@ -23,12 +23,12 @@
 - ビルド: `./mvnw -q package`
 - 単体テスト: `./mvnw -q test`
 - 結合テスト込み: `./mvnw -q verify`（Testcontainers を使うため Docker が必要）
-- アプリ起動: `docker compose up -d`（WildFly に war をデプロイ。http://localhost:8080/furikomi/）
+- アプリ起動: `docker compose up -d`（WildFly に war をデプロイ。http://localhost:8080/transfer/）
 - カバレッジ: `target/site/jacoco/index.html`
 
 ## パッケージ構成（守ること）
 ```
-com.example.furikomi
+com.example.transfer
 ├── web        // Faces の Backing Bean（@Named @ViewScoped 等）、画面用 DTO
 ├── api        // REST リソース、API 用 DTO、例外マッパー
 ├── service    // 業務ロジック（@Stateless）。トランザクション境界
