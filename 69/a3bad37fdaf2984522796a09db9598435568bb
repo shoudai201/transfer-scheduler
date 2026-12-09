@@ -1,0 +1,19 @@
+pom.xml
+  s_8f4dd9e8befffd::t_6919cdb0935a57 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "69a3bad37fdaf2984522796a09db9598435568bb",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
