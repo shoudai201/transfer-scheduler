@@ -1,0 +1,42 @@
+README.md
+  s_8122ea3158aadf::t_169d5ee51e608e 1-26,28-31
+  s_8122ea3158aadf::t_92a0ddbbcbd2a1 27
+SPEC.md
+  s_8122ea3158aadf::t_5bf96fd6c951d8 66-67
+  s_8122ea3158aadf::t_d20f19400bed29 324,329,383-399
+  s_8122ea3158aadf::t_83f668cc3657eb 3
+  s_8122ea3158aadf::t_b00e316376c190 77
+  s_8122ea3158aadf::t_93d38a3ceb5b62 444-445
+  s_8122ea3158aadf::t_42f67f110d4945 34-65,68-76,78-99,105,162,285,301
+  s_8122ea3158aadf::t_c5e7779e949c30 136-138
+  s_8122ea3158aadf::t_af8372ca8a7f66 145-146
+  s_8122ea3158aadf::t_faca4fbb7f65a2 1-2
+  s_8122ea3158aadf::t_8e981e4dda6f5d 4-6,31-33
+  s_8122ea3158aadf::t_2afab20e277a99 100-104
+  s_8122ea3158aadf::t_82cf2d2dd1c9ac 106-108,133-135
+  s_8122ea3158aadf::t_5b5cbc4dc62200 139-144
+  s_8122ea3158aadf::t_a3ba3baf60fdc5 147-149,159-161
+  s_8122ea3158aadf::t_aed4220876fe85 163-165,282-284
+  s_8122ea3158aadf::t_f7cd83810e2f1d 286-288,298-300
+  s_8122ea3158aadf::t_160cf87c17e19e 302-304,321-323
+  s_8122ea3158aadf::t_cf0c2c14c718b7 325-328
+  s_8122ea3158aadf::t_08c09f0b9bf289 330-332,380-382
+  s_8122ea3158aadf::t_f5fe83a2765d90 400-402,441-443
+  s_8122ea3158aadf::t_3c3fa47f664f43 7-30,109-132,150-158,166-281,289-297,305-320,333-379,403-440
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "67e6d96c19144ccb8fdb59420af018d958722101",
+  "prompts": {},
+  "sessions": {
+    "s_8122ea3158aadf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc3ff8d-1f29-425e-8d07-91834e053fd0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
