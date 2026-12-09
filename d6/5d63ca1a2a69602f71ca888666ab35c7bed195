@@ -1,0 +1,14 @@
+README.md
+  h_e7baa18a94dd92 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d65d63ca1a2a69602f71ca888666ab35c7bed195",
+  "prompts": {},
+  "humans": {
+    "h_e7baa18a94dd92": {
+      "author": "s-tanaka"
+    }
+  }
+}
