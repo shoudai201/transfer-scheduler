@@ -24,7 +24,7 @@
         <mockito.version>5.14.2</mockito.version>
         <assertj.version>3.26.3</assertj.version>
         <rest-assured.version>5.5.0</rest-assured.version>
-        <testcontainers.version>1.20.4</testcontainers.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
         <hibernate.version>6.6.3.Final</hibernate.version>
         <yasson.version>3.0.4</yasson.version>
         <parsson.version>1.1.7</parsson.version>
