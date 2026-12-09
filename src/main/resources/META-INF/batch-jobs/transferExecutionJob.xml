@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 夜間振込実行バッチ（SPEC 9章）。パラメータ processDate（yyyy-MM-dd） -->
+<job id="transferExecutionJob" xmlns="https://jakarta.ee/xml/ns/jakartaee" version="2.0">
+    <properties>
+        <property name="processDate" value="#{jobParameters['processDate']}"/>
+        <property name="startedBy" value="#{jobParameters['startedBy']}?:SYSTEM;"/>
+    </properties>
+    <listeners>
+        <listener ref="transferJobListener"/>
+    </listeners>
+
+    <!-- 非営業日なら何もせず正常終了 -->
+    <step id="checkBusinessDay">
+        <batchlet ref="businessDayCheckBatchlet"/>
+        <end on="NON_BUSINESS_DAY"/>
+        <next on="*" to="expirePending"/>
+    </step>
+
+    <step id="expirePending" next="executeTransfers">
+        <batchlet ref="expirePendingBatchlet"/>
+    </step>
+
+    <step id="executeTransfers">
+        <chunk item-count="10">
+            <reader ref="approvedTransferReader"/>
+            <writer ref="transferExecutionWriter"/>
+        </chunk>
+    </step>
+</job>

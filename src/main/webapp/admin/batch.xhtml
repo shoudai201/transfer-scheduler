@@ -1,0 +1,50 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewAction action="#{batchAdminBean.init}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">バッチ手動実行</ui:define>
+    <ui:define name="content">
+        <h:form id="f">
+            <div class="panel">
+                <p>夜間振込実行バッチ（transferExecutionJob）を、指定した処理日で起動します。
+                    処理日が非営業日の場合は何もせず終了します。同じ処理日で再実行しても、実行済の予約は二重に実行されません。</p>
+                <div class="form-grid">
+                    <h:outputLabel for="processDate" value="処理日" styleClass="req"/>
+                    <h:inputText id="processDate" value="#{batchAdminBean.processDate}" pt:type="date"
+                                 styleClass="#{component.valid ? '' : 'invalid'}" converterMessage="#{msg['E-COM-DATE']}">
+                        <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                    </h:inputText>
+                </div>
+                <div class="actions">
+                    <h:commandButton id="start" value="バッチを起動" action="#{batchAdminBean.start}" styleClass="btn"/>
+                    <h:commandButton id="refresh" value="実行履歴を更新" action="#{batchAdminBean.refresh}" styleClass="btn btn-secondary"/>
+                </div>
+            </div>
+
+            <h2>実行履歴（直近20件）</h2>
+            <h:dataTable value="#{batchAdminBean.runs}" var="r" styleClass="list" rendered="#{not empty batchAdminBean.runs}">
+                <h:column><f:facet name="header">実行ID</f:facet>#{r.runId}</h:column>
+                <h:column><f:facet name="header">処理日</f:facet>
+                    <h:outputText value="#{r.processDate}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">開始</f:facet>
+                    <h:outputText value="#{r.startedAt}"><f:converter converterId="jstDateTime"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">終了</f:facet>
+                    <h:outputText value="#{r.endedAt}"><f:converter converterId="jstDateTime"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">対象件数</f:facet>#{r.targetCount}</h:column>
+                <h:column><f:facet name="header">成功</f:facet>#{r.successCount}</h:column>
+                <h:column><f:facet name="header">失敗</f:facet>#{r.failureCount}</h:column>
+                <h:column><f:facet name="header">状態</f:facet>#{r.status}</h:column>
+            </h:dataTable>
+            <p class="empty"><h:outputText value="実行履歴はありません。" rendered="#{empty batchAdminBean.runs}"/></p>
+        </h:form>
+    </ui:define>
+</ui:composition>
