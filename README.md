@@ -6,6 +6,7 @@
 
 - 仕様: [SPEC.md](SPEC.md)
 - 開発ルール（Claude Code 向け）: [CLAUDE.md](CLAUDE.md)
+- 実装計画: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) / 判断記録: [DECISIONS.md](DECISIONS.md) / 画面の手動テスト: [MANUAL_TEST.md](MANUAL_TEST.md)
 
 ## 技術スタック
 
@@ -15,14 +16,28 @@ Jakarta EE 10 / Java 17 / Maven / WildFly / PostgreSQL。画面は Jakarta Faces
 ## 起動手順
 
 ```
-docker compose up -d db     # 1. DB を起動
-./mvnw -q package           # 2. ビルド
-docker compose up -d        # 3. WildFly に war をデプロイ
+cp .env.sample .env                      # 0. 初回のみ（値はすべて開発用の架空の値）
+docker compose up -d db                  # 1. DB を起動
+./mvnw -q package -DskipTests            # 2. ビルド（target/furikomi.war）
+docker compose up -d --build             # 3. war 入りの WildFly イメージを作って起動
 ```
+
+- 起動時に Flyway が `V1__init.sql`（テーブル）と `V2__seed.sql`（初期データ）を適用する。初期データの日付は DB 作成日からの相対日付
+- war を作り直したら `docker compose up -d --build` で再デプロイする
+- 初期データから始め直す: `docker compose down -v`（開発用 DB のデータは消える）
 
 画面: http://localhost:8080/furikomi/ （開発用ユーザーのパスワードは `.env.sample` を参照）
 
-テスト: `./mvnw -q test`（単体） / `./mvnw -q verify`（結合込み。Docker が必要）
+開発用ユーザー: `operator01`・`operator02`（担当者）、`approver01`（承認者）、`api-client`（外部 API）
+
+外部 API の例: `curl -u api-client:{パスワード} http://localhost:8080/furikomi/api/v1/transfers/1`
+
+テスト:
+
+- `./mvnw -q test`: 単体テスト
+- `./mvnw -q verify`: 結合テスト込み。Docker が必要（Testcontainers で PostgreSQL と WildFly を起動）
+- カバレッジ: `target/site/jacoco/index.html`
+- 画面の確認手順: [MANUAL_TEST.md](MANUAL_TEST.md)
 
 ## 進め方の目安
 
