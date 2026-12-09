@@ -1,0 +1,46 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="title">顧客検索</ui:define>
+    <ui:define name="content">
+        <h:form id="f">
+            <div class="panel">
+                <div class="form-grid">
+                    <h:outputLabel for="nameKana" value="氏名カナ（部分一致）"/>
+                    <h:inputText id="nameKana" value="#{customerSearchBean.nameKana}" size="30"/>
+                    <h:outputLabel for="accountNumber" value="口座番号（7桁・完全一致）"/>
+                    <h:inputText id="accountNumber" value="#{customerSearchBean.accountNumber}" size="10" maxlength="7"/>
+                    <h:outputLabel for="branchCode" value="店番"/>
+                    <h:inputText id="branchCode" value="#{customerSearchBean.branchCode}" size="5" maxlength="3"/>
+                </div>
+                <p class="hint">いずれか1つ以上を入力してください（最大100件）。</p>
+                <div class="actions">
+                    <h:commandButton id="search" value="検索" action="#{customerSearchBean.search}" styleClass="btn"/>
+                </div>
+            </div>
+        </h:form>
+
+        <ui:fragment rendered="#{customerSearchBean.customers != null}">
+            <h2>検索結果（#{customerSearchBean.customers.size()}件）</h2>
+            <h:dataTable value="#{customerSearchBean.customers}" var="c" styleClass="list"
+                         rendered="#{not empty customerSearchBean.customers}">
+                <h:column><f:facet name="header">顧客ID</f:facet>#{c.customerId}</h:column>
+                <h:column><f:facet name="header">氏名</f:facet>#{c.name}</h:column>
+                <h:column><f:facet name="header">氏名カナ</f:facet>#{c.nameKana}</h:column>
+                <h:column>
+                    <f:facet name="header">口座（店番-科目-口座番号）</f:facet>
+                    <ui:repeat value="#{c.accounts}" var="a">
+                        <div>
+                            <h:link outcome="/account/detail" value="#{a.displayNumber()}">
+                                <f:param name="no" value="#{a.accountId}"/>
+                            </h:link>
+                            <h:outputText value="（#{a.status.label()}）" rendered="#{not a.active}"/>
+                        </div>
+                    </ui:repeat>
+                </h:column>
+            </h:dataTable>
+            <p class="empty"><h:outputText value="該当する顧客はいません。" rendered="#{empty customerSearchBean.customers}"/></p>
+        </ui:fragment>
+    </ui:define>
+</ui:composition>

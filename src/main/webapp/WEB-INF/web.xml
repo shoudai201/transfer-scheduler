@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>みなと架空銀行 振込予約管理システム</display-name>
+
+    <!-- データソース（接続先は環境変数で差し替える。DECISIONS.md D11） -->
+    <data-source>
+        <name>java:app/jdbc/furikomi</name>
+        <class-name>org.postgresql.ds.PGSimpleDataSource</class-name>
+        <url>jdbc:postgresql://${env.DB_HOST:localhost}:${env.DB_PORT:5432}/${env.DB_NAME:furikomi}</url>
+        <user>${env.DB_USER:furikomi}</user>
+        <password>${env.DB_PASSWORD:furikomi-dev}</password>
+        <transactional>true</transactional>
+        <initial-pool-size>2</initial-pool-size>
+        <max-pool-size>20</max-pool-size>
+        <min-pool-size>2</min-pool-size>
+    </data-source>
+
+    <!-- Jakarta Faces -->
+    <context-param>
+        <param-name>jakarta.faces.PROJECT_STAGE</param-name>
+        <param-value>Production</param-value>
+    </context-param>
+    <context-param>
+        <param-name>jakarta.faces.FACELETS_SKIP_COMMENTS</param-name>
+        <param-value>true</param-value>
+    </context-param>
+    <context-param>
+        <param-name>jakarta.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</param-name>
+        <param-value>true</param-value>
+    </context-param>
+    <servlet>
+        <servlet-name>FacesServlet</servlet-name>
+        <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FacesServlet</servlet-name>
+        <url-pattern>*.xhtml</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.xhtml</welcome-file>
+    </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ===== 認可（認証は web.security.AppAuthenticationMechanism） ===== -->
+
+    <!-- ログイン画面と静的リソースは認証不要 -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>public</web-resource-name>
+            <url-pattern>/login.xhtml</url-pattern>
+            <url-pattern>/jakarta.faces.resource/*</url-pattern>
+            <url-pattern>/resources/*</url-pattern>
+        </web-resource-collection>
+    </security-constraint>
+
+    <!-- 画面は OPERATOR / APPROVER のみ（APPROVER は OPERATOR のグループも持つ。DECISIONS.md D21） -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>screens</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>OPERATOR</role-name>
+            <role-name>APPROVER</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- 承認・監査ログ・バッチ手動実行は APPROVER のみ -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>approver-screens</web-resource-name>
+            <url-pattern>/approval/*</url-pattern>
+            <url-pattern>/audit/*</url-pattern>
+            <url-pattern>/admin/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>APPROVER</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- 外部 API は API_CLIENT のみ（Basic 認証） -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>api</web-resource-name>
+            <url-pattern>/api/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>API_CLIENT</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <security-role>
+        <role-name>OPERATOR</role-name>
+    </security-role>
+    <security-role>
+        <role-name>APPROVER</role-name>
+    </security-role>
+    <security-role>
+        <role-name>API_CLIENT</role-name>
+    </security-role>
+
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error/forbidden.xhtml</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error/notfound.xhtml</location>
+    </error-page>
+    <error-page>
+        <exception-type>jakarta.faces.application.ViewExpiredException</exception-type>
+        <location>/error/expired.xhtml</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error/error.xhtml</location>
+    </error-page>
+</web-app>

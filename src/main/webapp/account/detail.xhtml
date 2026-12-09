@@ -1,0 +1,67 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="metadata">
+        <f:metadata>
+            <f:viewParam name="no" value="#{accountDetailBean.accountId}"/>
+            <f:viewAction action="#{accountDetailBean.load}"/>
+        </f:metadata>
+    </ui:define>
+    <ui:define name="title">口座詳細</ui:define>
+    <ui:define name="content">
+        <ui:fragment rendered="#{accountDetailBean.detail != null}">
+            <div class="panel">
+                <table class="kv">
+                    <tr><th>顧客</th><td>#{accountDetailBean.detail.customerName()}</td></tr>
+                    <tr><th>店番</th><td>#{accountDetailBean.detail.account().branchCode}</td></tr>
+                    <tr><th>科目</th><td>#{accountDetailBean.detail.account().accountType.label()}</td></tr>
+                    <tr><th>口座番号</th><td>#{accountDetailBean.detail.account().accountNumber}</td></tr>
+                    <tr><th>名義</th><td>#{accountDetailBean.detail.account().holderNameKana}</td></tr>
+                    <tr><th>残高</th><td class="amount"><h:outputText value="#{accountDetailBean.detail.account().balance}"><f:convertNumber pattern="#,##0"/></h:outputText> 円</td></tr>
+                    <tr><th>状態</th><td>#{accountDetailBean.detail.account().status.label()}</td></tr>
+                </table>
+                <div class="actions">
+                    <h:button value="この口座から振込予約" outcome="/transfer/input" styleClass="btn"
+                              disabled="#{not accountDetailBean.detail.account().active}">
+                        <f:param name="from" value="#{accountDetailBean.detail.account().accountId}"/>
+                    </h:button>
+                </div>
+            </div>
+
+            <h2>未実行の予約（承認待ち・承認済）</h2>
+            <h:dataTable value="#{accountDetailBean.unexecuted}" var="t" styleClass="list"
+                         rendered="#{not empty accountDetailBean.unexecuted}">
+                <h:column><f:facet name="header">予約ID</f:facet>
+                    <h:link outcome="/transfer/detail" value="#{t.id()}"><f:param name="id" value="#{t.id()}"/></h:link>
+                </h:column>
+                <h:column><f:facet name="header">実行予定日</f:facet>
+                    <h:outputText value="#{t.scheduledDate()}"><f:convertDateTime type="localDate" pattern="yyyy/MM/dd"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">振込先</f:facet>#{t.toBankName()} #{t.toBranchName()} #{t.toDisplay()}</h:column>
+                <h:column><f:facet name="header">金額</f:facet>
+                    <h:outputText value="#{t.amount()}"><f:convertNumber pattern="#,##0"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">状態</f:facet><span class="status status-#{t.status()}">#{t.status().label()}</span></h:column>
+            </h:dataTable>
+            <p class="empty"><h:outputText value="未実行の予約はありません。" rendered="#{empty accountDetailBean.unexecuted}"/></p>
+
+            <h2>直近の取引（30件・新しい順）</h2>
+            <h:dataTable value="#{accountDetailBean.detail.recentTransactions()}" var="tx" styleClass="list"
+                         rendered="#{not empty accountDetailBean.detail.recentTransactions()}">
+                <h:column><f:facet name="header">取引日時</f:facet>
+                    <h:outputText value="#{tx.transactedAt}"><f:converter converterId="jstDateTime"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">区分</f:facet>#{tx.direction.label()}</h:column>
+                <h:column><f:facet name="header">金額</f:facet>
+                    <h:outputText value="#{tx.amount}"><f:convertNumber pattern="#,##0"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">取引後残高</f:facet>
+                    <h:outputText value="#{tx.balanceAfter}"><f:convertNumber pattern="#,##0"/></h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">摘要</f:facet>#{tx.description}</h:column>
+            </h:dataTable>
+            <p class="empty"><h:outputText value="取引はありません。" rendered="#{empty accountDetailBean.detail.recentTransactions()}"/></p>
+        </ui:fragment>
+    </ui:define>
+</ui:composition>

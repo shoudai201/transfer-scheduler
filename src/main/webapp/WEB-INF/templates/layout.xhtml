@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:insert name="metadata"/>
+<h:head>
+    <meta charset="UTF-8"/>
+    <title><ui:insert name="title">振込予約管理</ui:insert> | みなと架空銀行</title>
+    <h:outputStylesheet name="css/app.css"/>
+</h:head>
+<h:body>
+    <header class="app-header">
+        <h:link outcome="/index" styleClass="brand">みなと架空銀行<small>振込予約管理システム（架空・サンプル）</small></h:link>
+        <ui:fragment rendered="#{currentUser.loggedIn}">
+            <div class="user">
+                <span>#{currentUser.name}（#{currentUser.userId}）</span>
+                <span class="role">#{currentUser.roleLabel}</span>
+                <h:form id="logoutForm">
+                    <h:commandButton value="ログアウト" action="#{currentUser.logout}" styleClass="logout"/>
+                </h:form>
+            </div>
+        </ui:fragment>
+    </header>
+    <nav class="app-nav">
+        <h:link outcome="/index" value="メニュー"/>
+        <h:link outcome="/customer/search" value="顧客検索"/>
+        <h:link outcome="/transfer/list" value="振込予約一覧"/>
+        <h:link outcome="/report/csv" value="取引明細CSV"/>
+        <ui:fragment rendered="#{currentUser.approver}">
+            <h:link outcome="/approval/list" value="承認待ち一覧"/>
+            <h:link outcome="/audit/list" value="監査ログ"/>
+            <h:link outcome="/admin/batch" value="バッチ手動実行"/>
+        </ui:fragment>
+    </nav>
+    <main>
+        <h1><ui:insert name="title"/></h1>
+        <h:messages id="messages" styleClass="messages" errorClass="msg-error" warnClass="msg-warn"
+                    infoClass="msg-info" fatalClass="msg-error"/>
+        <ui:insert name="content"/>
+    </main>
+</h:body>
+</html>

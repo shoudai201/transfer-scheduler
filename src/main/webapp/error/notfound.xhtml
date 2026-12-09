@@ -1,0 +1,8 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="title">ページが見つかりません</ui:define>
+    <ui:define name="content">
+        <div class="panel"><p>指定されたページは存在しません。</p><p><h:link outcome="/index" value="メニューへ戻る"/></p></div>
+    </ui:define>
+</ui:composition>

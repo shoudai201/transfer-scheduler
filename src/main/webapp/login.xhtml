@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:pt="jakarta.faces.passthrough">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>ログイン | みなと架空銀行</title>
+    <h:outputStylesheet name="css/app.css"/>
+</h:head>
+<h:body>
+    <header class="app-header">
+        <span class="brand">みなと架空銀行<small>振込予約管理システム（架空・サンプル）</small></span>
+    </header>
+    <main>
+        <div class="login panel">
+            <h1>ログイン</h1>
+            <h:messages styleClass="messages" errorClass="msg-error" infoClass="msg-info"/>
+            <h:form id="f">
+                <div class="form-grid">
+                    <h:outputLabel for="userId" value="ユーザーID"/>
+                    <h:inputText id="userId" value="#{loginBean.userId}" pt:autocomplete="username"
+                                 pt:autofocus="autofocus"/>
+                    <h:outputLabel for="password" value="パスワード"/>
+                    <h:inputSecret id="password" value="#{loginBean.password}" pt:autocomplete="current-password"/>
+                </div>
+                <div class="actions">
+                    <h:commandButton id="login" value="ログイン" action="#{loginBean.login}" styleClass="btn"/>
+                </div>
+            </h:form>
+            <p class="notice">このシステムは社内試行用のサンプルです。表示される銀行・顧客・口座はすべて架空です。</p>
+        </div>
+    </main>
+</h:body>
+</html>
