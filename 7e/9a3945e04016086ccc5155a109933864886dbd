@@ -1,0 +1,25 @@
+src/test/java/com/example/transfer/it/ApiIT.java
+  s_8f4dd9e8befffd::t_f36e482e333296 163,165-166
+  s_8f4dd9e8befffd::t_68a7f0866add5e 154,157-160,162,164
+  s_8f4dd9e8befffd::t_5f2838a2930cdc 148-153,155-156,161,167-181
+src/main/webapp/WEB-INF/web.xml
+  s_8f4dd9e8befffd::t_a6d97e94473db3 9-12
+DECISIONS.md
+  s_8f4dd9e8befffd::t_367aab75155915 71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e9a3945e04016086ccc5155a109933864886dbd",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
