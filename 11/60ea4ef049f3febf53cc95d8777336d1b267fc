@@ -1,0 +1,81 @@
+src/test/java/com/example/furikomi/testsupport/TestData.java
+  s_8f4dd9e8befffd::t_dd12a3c59a9242 1-64
+src/main/webapp/admin/batch.xhtml
+  s_8f4dd9e8befffd::t_ab4cfd3da3e574 1-50
+src/main/java/com/example/furikomi/batch/BatchCounters.java
+  s_8f4dd9e8befffd::t_50f6308b6262ba 1-76
+src/main/java/com/example/furikomi/web/BatchAdminBean.java
+  s_8f4dd9e8befffd::t_379eddf6b9701b 1-63
+src/main/java/com/example/furikomi/service/TransferExecutionService.java
+  s_8f4dd9e8befffd::t_fd74778ae6027b 1-192
+src/main/java/com/example/furikomi/service/BatchService.java
+  s_8f4dd9e8befffd::t_343c6ede0fcae2 1-77
+src/main/java/com/example/furikomi/batch/TransferExecutionWriter.java
+  s_8f4dd9e8befffd::t_6fbb8cde52755e 7,17
+  s_8f4dd9e8befffd::t_525d1dfd2ca51c 1-6,8-16,18-41
+src/main/java/com/example/furikomi/service/RequiresNewTransactionRunner.java
+  s_8f4dd9e8befffd::t_0a607233c79791 1-20
+src/test/java/com/example/furikomi/repository/RepositoryIT.java
+  s_8f4dd9e8befffd::t_70d2c1733a3bf7 1-120
+src/main/java/com/example/furikomi/batch/NightlyBatchScheduler.java
+  s_8f4dd9e8befffd::t_5a5f84cfa9a3f8 1-23
+src/main/java/com/example/furikomi/web/CsvExportBean.java
+  s_8f4dd9e8befffd::t_87044dd32df6cf 1-98
+src/main/java/com/example/furikomi/batch/JobSupport.java
+  s_8f4dd9e8befffd::t_02200ae6456280 1-25
+src/main/webapp/report/csv.xhtml
+  s_8f4dd9e8befffd::t_ffe8e08408a84c 21
+  s_8f4dd9e8befffd::t_939cc40292dcbd 1-20,22-41
+src/test/java/com/example/furikomi/service/TransferExecutionIT.java
+  s_8f4dd9e8befffd::t_96a5c9765a8cc3 1-242
+src/main/java/com/example/furikomi/service/TransactionCsvFormatter.java
+  s_8f4dd9e8befffd::t_2d520b92d4d718 1-67
+src/test/java/com/example/furikomi/testsupport/SeTransactionRunner.java
+  s_8f4dd9e8befffd::t_1c5e9df322809a 19
+  s_8f4dd9e8befffd::t_d12def7a362d94 1-18,20-21
+src/main/java/com/example/furikomi/batch/ExpirePendingBatchlet.java
+  s_8f4dd9e8befffd::t_6fbb8cde52755e 6,11
+  s_8f4dd9e8befffd::t_bc37c58c4c9e6a 1-5,7-10,12-27
+src/main/java/com/example/furikomi/service/TransactionRunner.java
+  s_8f4dd9e8befffd::t_c7e7c9dbb20564 1-11
+src/main/java/com/example/furikomi/web/AuditListBean.java
+  s_8f4dd9e8befffd::t_c58033b7c5fa3a 1-111
+src/main/java/com/example/furikomi/repository/BatchRunHistoryRepository.java
+  s_8f4dd9e8befffd::t_6d55042a0658f3 1-34
+src/main/java/com/example/furikomi/batch/TransferJobListener.java
+  s_8f4dd9e8befffd::t_6fbb8cde52755e 8,13
+  s_8f4dd9e8befffd::t_f9bd93bb092451 1-7,9-12,14-46
+src/main/java/com/example/furikomi/batch/ApprovedTransferReader.java
+  s_8f4dd9e8befffd::t_6fbb8cde52755e 6,14
+  s_8f4dd9e8befffd::t_a06d3a6c6a79ad 1-5,7-13,15-45
+src/main/resources/META-INF/batch-jobs/transferExecutionJob.xml
+  s_8f4dd9e8befffd::t_c416166a868828 1-29
+src/main/java/com/example/furikomi/service/AuditQueryService.java
+  s_8f4dd9e8befffd::t_63c35041481cfc 1-48
+src/main/java/com/example/furikomi/batch/BusinessDayCheckBatchlet.java
+  s_8f4dd9e8befffd::t_54b8a0429786ae 1-5,7-10,12-32
+  s_8f4dd9e8befffd::t_6fbb8cde52755e 6,11
+src/test/java/com/example/furikomi/service/TransactionCsvFormatterTest.java
+  s_8f4dd9e8befffd::t_fe464e3762f116 1-60
+src/main/webapp/audit/list.xhtml
+  s_8f4dd9e8befffd::t_ffe8e08408a84c 17
+  s_8f4dd9e8befffd::t_c064ac268a636a 1-16,18-62
+src/main/java/com/example/furikomi/service/TransactionCsvService.java
+  s_8f4dd9e8befffd::t_ce4b63ad2bdd21 1-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1160ea4ef049f3febf53cc95d8777336d1b267fc",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
