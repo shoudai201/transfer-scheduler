@@ -1,0 +1,71 @@
+src/main/webapp/transfer/input.xhtml
+  s_8f4dd9e8befffd::t_216c35ef4b7a57 1-18,20-21,23-36,38,40-66,68-73,75-85,87-92,94-113
+  s_8f4dd9e8befffd::t_70a51dc8a69c5a 39
+  s_8f4dd9e8befffd::t_ffe8e08408a84c 19,22,37,67,74,86,93
+src/main/java/com/example/furikomi/service/TransferQueryService.java
+  s_8f4dd9e8befffd::t_a1264e69ffa2eb 1-66,69-98,102,104-107,111-164
+  s_8f4dd9e8befffd::t_34d212a7dc2e05 99-101,103
+  s_8f4dd9e8befffd::t_2e94493a3c2448 67-68,108-110
+src/main/java/com/example/furikomi/web/ApprovalBean.java
+  s_8f4dd9e8befffd::t_c3d081732406a7 1-75
+src/main/java/com/example/furikomi/repository/AuditLogRepository.java
+  s_8f4dd9e8befffd::t_a2c84faf6e59ff 1-82
+src/test/java/com/example/furikomi/service/TransferRegistrationServiceTest.java
+  s_8f4dd9e8befffd::t_0f96c25c9674d0 1-186
+src/main/java/com/example/furikomi/service/TransferInput.java
+  s_8f4dd9e8befffd::t_ef4d1732b4d668 1-14
+src/main/java/com/example/furikomi/web/TransferListBean.java
+  s_8f4dd9e8befffd::t_635e6f3aec77d3 1-5,7-27,30-58,62-70,72-74,76-114
+  s_8f4dd9e8befffd::t_2e94493a3c2448 6,28-29,59-61,71,75
+src/main/java/com/example/furikomi/service/TransferWorkflowService.java
+  s_8f4dd9e8befffd::t_be8fcc0e58ff1f 1-145
+src/main/java/com/example/furikomi/web/TransferDetailBean.java
+  s_8f4dd9e8befffd::t_d0240b15e78dad 1-69
+src/main/webapp/transfer/confirm.xhtml
+  s_8f4dd9e8befffd::t_30ba24d1d9afd6 1-29,31-32,34-38
+  s_8f4dd9e8befffd::t_70a51dc8a69c5a 30,33
+src/main/webapp/approval/list.xhtml
+  s_8f4dd9e8befffd::t_d19468b3c79fbb 1-45
+src/main/webapp/transfer/complete.xhtml
+  s_8f4dd9e8befffd::t_d6888d67f3b5be 1-28
+src/main/webapp/transfer/list.xhtml
+  s_8f4dd9e8befffd::t_ffe8e08408a84c 22
+  s_8f4dd9e8befffd::t_22c9dceffbd4f5 1-21,23-74
+src/main/java/com/example/furikomi/service/TransferInputValidator.java
+  s_8f4dd9e8befffd::t_cc173bb3103c77 1-144
+src/main/java/com/example/furikomi/service/TransferRegistrationService.java
+  s_8f4dd9e8befffd::t_bcc2263f42fd60 1-174
+src/main/java/com/example/furikomi/service/TransferSearchCriteria.java
+  s_8f4dd9e8befffd::t_cc71ae47f527b2 1-28
+src/test/java/com/example/furikomi/service/TransferWorkflowServiceTest.java
+  s_8f4dd9e8befffd::t_3108b72ba481f8 1-146
+src/main/webapp/transfer/detail.xhtml
+  s_8f4dd9e8befffd::t_0f20ddd6f9ac35 1-57
+src/main/java/com/example/furikomi/repository/TransferReservationRepository.java
+  s_8f4dd9e8befffd::t_17798dc2f22a82 1-41,44-46,50-60,62-70,72-90,92-103,105-142
+  s_8f4dd9e8befffd::t_b4f0a67c20a175 42-43,47-49,61,71,91,104
+src/main/java/com/example/furikomi/web/TransferWizard.java
+  s_8f4dd9e8befffd::t_87c18b79618e90 184-185
+  s_8f4dd9e8befffd::t_f0c3842275c461 18,38-39
+  s_8f4dd9e8befffd::t_5037c91edf842a 1-17,19-37,40-183,186-331
+src/main/java/com/example/furikomi/service/TransferView.java
+  s_8f4dd9e8befffd::t_f6b8a7006578e8 1-67
+src/test/java/com/example/furikomi/service/TransferInputValidatorTest.java
+  s_8f4dd9e8befffd::t_67d30d02cfa6c1 1-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2c4d4cca7504716d5c620c169bc21abc11baf4c7",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
