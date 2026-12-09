@@ -1,0 +1,19 @@
+CLAUDE.md
+  s_8f4dd9e8befffd::t_debd2327b422de 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1525ae8b44a51655b825828338073f81807221d7",
+  "prompts": {},
+  "sessions": {
+    "s_8f4dd9e8befffd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "109c0462-e321-4c31-af17-f6b1c9c507af",
+        "model": "unknown"
+      },
+      "human_author": "s-tanaka"
+    }
+  }
+}
