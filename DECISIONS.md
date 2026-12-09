@@ -68,3 +68,4 @@
 | D57 | 判断 | JaCoCo は surefire・failsafe の両方で計測するが、WildFly コンテナ内で動く `api`・`web` は計測対象外になる（初期の行カバレッジは約 44%。SPEC 14章の「50% 程度」の範囲とみなす） |
 | D58 | 確認済 | 識別子の `furikomi` を英語の `transfer` に統一する（2026-12-09、依頼による）。対象: パッケージ `com.example.transfer`、war・コンテキストパス `/transfer/`、Maven の artifactId・finalName、JNDI 名 `java:app/jdbc/transfer`、永続化ユニット名、開発用 DB 名・ユーザー・パスワード（`.env.sample`）、Docker・CI の名称、各ドキュメント。既存の開発用 DB は名前が変わるため `docker compose down -v` で作り直す。URL は `/transfer/reservation/list.xhtml` のように重なるが、そのままとする |
 | D59 | 確認済 | URL の transfer が重ならないよう、画面のフォルダ transfer/（SC05〜SC09）を reservation/ に改める（例: /transfer/reservation/list.xhtml）。コンテキストパス /transfer/ と API の /transfer/api/v1/transfers は変えない |
+| D60 | 確認済 | 画面の日本語入力が文字化けする不具合（顧客検索で「ヤマダ」が ã¤ãã になる）の対処として、web.xml に request-character-encoding / response-character-encoding を UTF-8 で指定する（標準の指定でベンダー固有ではない）。原因は、リクエストの文字コード未指定のまま認証処理などが先にパラメータを読み、ISO-8859-1 として解釈されていたこと |
