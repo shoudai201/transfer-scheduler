@@ -6,6 +6,10 @@
 
     <display-name>みなと架空銀行 振込予約管理システム</display-name>
 
+    <!-- 文字コード。未指定だと認証処理などが先にパラメータを読み、日本語の入力が文字化けする（DECISIONS.md D60） -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
     <!-- データソース（接続先は環境変数で差し替える。DECISIONS.md D11） -->
     <data-source>
         <name>java:app/jdbc/transfer</name>

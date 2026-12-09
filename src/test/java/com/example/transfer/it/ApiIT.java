@@ -145,6 +145,40 @@ class ApiIT {
                 .statusCode(401);
     }
 
+    /** 画面のフォーム入力（UTF-8 の日本語）が文字化けしないこと。web.xml の文字コード指定の回帰テスト。 */
+    @Test
+    void 顧客検索の日本語入力が文字化けしない() {
+        String base = "/transfer";
+        var loginPage = given().basePath("").get(base + "/login.xhtml");
+        String cookie = loginPage.getCookie("JSESSIONID");
+        var login = given().basePath("").cookie("JSESSIONID", cookie).redirects().follow(false)
+                .formParam("f", "f").formParam("f:userId", "operator01").formParam("f:password", DEV_PASSWORD)
+                .formParam("f:login", "").formParam("jakarta.faces.ViewState", viewState(loginPage.asString()))
+                .post(base + "/login.xhtml");
+        login.then().statusCode(302);
+        // ログイン後はセッション ID が更新されることがあるため、応答の Cookie があればそれを使う
+        String session = login.getCookie("JSESSIONID") != null ? login.getCookie("JSESSIONID") : cookie;
+
+        var searchPage = given().basePath("").cookie("JSESSIONID", session).get(base + "/customer/search.xhtml");
+        // ブラウザと同じく、Content-Type に charset を付けず UTF-8 のバイト列で送る
+        String html = given().basePath("").cookie("JSESSIONID", session)
+                .config(RestAssured.config().encoderConfig(io.restassured.config.EncoderConfig.encoderConfig()
+                        .defaultContentCharset("UTF-8").appendDefaultContentCharsetToContentTypeIfUndefined(false)))
+                .formParam("f", "f").formParam("f:nameKana", "ヤマダ").formParam("f:accountNumber", "")
+                .formParam("f:branchCode", "").formParam("f:search", "")
+                .formParam("jakarta.faces.ViewState", viewState(searchPage.asString()))
+                .post(base + "/customer/search.xhtml").then().statusCode(200).extract().asString();
+
+        assertThat(html).contains("ヤマダ　タロウ").contains("検索結果（1件）");
+    }
+
+    private static String viewState(String html) {
+        var m = java.util.regex.Pattern.compile("name=\"jakarta.faces.ViewState\"[^>]*value=\"([^\"]*)\"")
+                .matcher(html);
+        assertThat(m.find()).as("ViewState が見つかること").isTrue();
+        return m.group(1);
+    }
+
     @Test
     void 画面利用者の権限ではAPIを使えない() {
         given().auth().preemptive().basic("operator01", DEV_PASSWORD).accept(ContentType.JSON)
